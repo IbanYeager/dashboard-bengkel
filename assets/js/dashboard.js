@@ -148,22 +148,19 @@ document.addEventListener('DOMContentLoaded', async () => {
   loadSbiData().catch(e => console.warn('Preload SBI error:', e));
   loadTcareData().catch(e => console.warn('Preload T-Care error:', e));
   loadAoData().catch(e => console.warn('Preload AO error:', e));
-  // Background refresh from Google Sheets so data stays fresh without blocking first paint when DB/cache is already populated
-  if (!window.__bengkelInitialSynced) {
-    setTimeout(() => {
-      if (typeof window.syncBengkelFromGoogleSheets === 'function') {
-        window.syncBengkelFromGoogleSheets({ silent: true, isManual: false });
-      }
-    }, 300);
-  }
+  setTimeout(() => {
+    if (typeof window.syncBengkelFromGoogleSheets === 'function') {
+      window.syncBengkelFromGoogleSheets({ silent: true, isManual: false });
+    }
+  }, 250);
 });
 
-// Neon DB Snapshot Helpers for Bengkel
+// Neon DB Snapshot Helpers
 async function fetchBengkelDbSnapshot(key, timeoutMs = 2500) {
   try {
     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
-    const res = await fetch('/bengkel/api/snapshot?key=' + encodeURIComponent(key) + '&v=' + Date.now(), {
+    const res = await fetch('/api/snapshot?key=' + encodeURIComponent(key) + '&v=' + Date.now(), {
       cache: 'no-store',
       signal: ctrl ? ctrl.signal : undefined
     });
@@ -179,7 +176,7 @@ async function fetchBengkelDbSnapshot(key, timeoutMs = 2500) {
 function saveBengkelDbSnapshot(key, payload) {
   if (!payload || typeof payload !== 'object') return;
   try {
-    fetch('/bengkel/api/snapshot?key=' + encodeURIComponent(key), {
+    fetch('/api/snapshot?key=' + encodeURIComponent(key), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
@@ -199,16 +196,18 @@ async function loadDashboardData() {
     loadingEl.style.display = 'flex';
   }
 
-  const timeoutId = setTimeout(() => { if (loadingEl) loadingEl.style.display = 'none'; }, 700);
+  // Safety hard timeout: Never let loading overlay block the user for more than 700ms under any circumstance
+  const timeoutId = setTimeout(() => {
+    if (loadingEl) loadingEl.style.display = 'none';
+  }, 700);
 
   try {
     // Always fetch Neon DB snapshot & static JSON in parallel, pick whichever is newer
     let serverData = null;
-    let hasDbSnapshot = false;
     try {
-      const cacheBuster = '?v=9.3_oct_verified';
+      const cacheBuster = '?v=12_dec_synced';
       const [dbSnap, staticData] = await Promise.all([
-        fetchBengkelDbSnapshot('bengkel_dashboard', 4000),
+        fetchBengkelDbSnapshot('bengkel_dashboard', 2500),
         (async () => {
           try {
             let r = await fetch('data/dashboard_data.json' + cacheBuster);
@@ -219,12 +218,7 @@ async function loadDashboardData() {
       ]);
       const dbTime = dbSnap?.meta?.generated_at ? new Date(dbSnap.meta.generated_at).getTime() : 0;
       const stTime = staticData?.meta?.generated_at ? new Date(staticData.meta.generated_at).getTime() : 0;
-      if (dbSnap && dbSnap.monthly_kpis && dbTime >= stTime) {
-        serverData = dbSnap;
-        hasDbSnapshot = true;
-      } else {
-        serverData = staticData || dbSnap;
-      }
+      serverData = (dbSnap && dbSnap.monthly_kpis && dbTime >= stTime) ? dbSnap : (staticData || dbSnap);
     } catch (err) {
       console.warn('Could not fetch server data:', err);
     }
@@ -841,31 +835,6 @@ function renderHeroKPIs() {
 
   const monthsInScope = MONTH_NAMES.filter(m => isMonthInFilter(m));
 
-  const hasMonthActualData = (yearStr, m) => {
-    const md = dashboardData.monthly_kpis?.[yearStr]?.[m];
-    if (md && ((md.cpus || 0) > 0 || (md.ue_total || md.ue || 0) > 0 || (md.total_revenue || md.cpus_revenue || 0) > 0)) {
-      return true;
-    }
-    if (yearStr === '2026' && dashboardData.ws_matrix_kabeng?.rows) {
-      const mIdx = MONTH_NAMES.indexOf(m);
-      if (mIdx >= 0) {
-        const ueRow = dashboardData.ws_matrix_kabeng.rows.find(r => String(r.no) === '1' || r.kpi === 'Unit Entry');
-        const cpusRow = dashboardData.ws_matrix_kabeng.rows.find(r => String(r.no) === '2' || r.kpi === 'CPUS (PKB)');
-        const revRow = dashboardData.ws_matrix_kabeng.rows.find(r => String(r.no) === '12' || r.kpi === 'Revenue Total');
-        if ((Number(ueRow?.months?.[mIdx]) || 0) > 0 || (Number(cpusRow?.months?.[mIdx]) || 0) > 0 || (Number(revRow?.months?.[mIdx]) || 0) > 0) {
-          return true;
-        }
-      }
-    }
-    return false;
-  };
-
-  let activeMonthsInScope = monthsInScope;
-  if (STATE.month === 'all') {
-    const elapsed = monthsInScope.filter(m => hasMonthActualData(yr, m));
-    if (elapsed.length > 0) activeMonthsInScope = elapsed;
-  }
-
   let actualUE = 0;
   let lyUE = 0;
 
@@ -894,7 +863,7 @@ function renderHeroKPIs() {
       });
 
     dashboardData.breakdown
-      .filter(item => String(item.year) === ly && activeMonthsInScope.includes(item.month_name) && isSegmentInFilter(item.fleet_retail) && (STATE.sa === 'all' || item.sa === STATE.sa))
+      .filter(item => String(item.year) === ly && isMonthInFilter(item.month_name) && isSegmentInFilter(item.fleet_retail) && (STATE.sa === 'all' || item.sa === STATE.sa))
       .forEach(item => {
         lyUE += item.units || 0;
         lyCPUS += item.units || 0;
@@ -907,7 +876,7 @@ function renderHeroKPIs() {
     const segYrUnits = dashboardData.breakdown.filter(item => String(item.year) === yr && isSegmentInFilter(item.fleet_retail)).reduce((s, b) => s + (b.units || 0), 0);
     const segRatio = segYrUnits / totalYrUnits;
 
-    activeMonthsInScope.forEach(m => {
+    monthsInScope.forEach(m => {
       const targetItem = dashboardData.targets[yr]?.[m];
       if (targetItem) {
         targetCPUS += Math.round((targetItem.cpus || 0) * segRatio);
@@ -915,7 +884,7 @@ function renderHeroKPIs() {
       }
     });
   } else {
-    activeMonthsInScope.forEach(m => {
+    monthsInScope.forEach(m => {
       // Current Year Actuals
       const curMonthData = dashboardData.monthly_kpis[yr]?.[m];
       if (curMonthData) {
@@ -1240,16 +1209,6 @@ function renderCharts() {
         }
       }
     });
-    if (window.ChartTargetIssues) {
-      window.ChartTargetIssues.render({
-        chartId: 'bengkel_cpus_' + yr,
-        canvasId: 'chart-cpus',
-        labels: labels,
-        actuals: actualCPUSData.map(v => (v > 0 ? v : null)),
-        targets: targetCPUSData,
-        unit: 'Unit'
-      });
-    }
   }
 
   // Revenue Trend Chart
@@ -1342,16 +1301,6 @@ function renderCharts() {
         }
       }
     });
-    if (window.ChartTargetIssues) {
-      window.ChartTargetIssues.render({
-        chartId: 'bengkel_revenue_' + yr,
-        canvasId: 'chart-revenue',
-        labels: labels,
-        actuals: actualRevData.map(v => (v > 0 ? v : null)),
-        targets: targetRevData,
-        unit: 'Jt'
-      });
-    }
   }
 }
 
@@ -5696,15 +5645,12 @@ window.selectAreaFilter = function (areaKey) {
             try {
               localStorage.setItem('bengkel_custom_dashboard_data', JSON.stringify(dashboardData));
             } catch (quotaErr) {
-              // Free space from large secondary caches if 5MB localStorage quota is exceeded, then retry
               try {
                 localStorage.removeItem('bengkel_custom_sbi_data');
                 localStorage.removeItem('bengkel_custom_tcare_data');
                 const slimCache = { ...dashboardData, sample_pkb: (dashboardData.sample_pkb || []).slice(0, 100) };
                 localStorage.setItem('bengkel_custom_dashboard_data', JSON.stringify(slimCache));
-              } catch (e2) {
-                console.warn('localStorage quota fallback:', e2);
-              }
+              } catch (e2) {}
             }
             saveBengkelDbSnapshot('bengkel_dashboard', { ...dashboardData, sample_pkb: (dashboardData.sample_pkb || []).slice(0, 50) });
             pkbSynced = true;
@@ -5887,6 +5833,7 @@ window.selectAreaFilter = function (areaKey) {
       if (labelModal) labelModal.textContent = 'Sinkronkan Sekarang dari Google Sheets';
     }
   }
+
   window.syncBengkelFromGoogleSheets = syncFromGoogleSheets;
 
   function showStatus(el, type, msg) {
@@ -6496,35 +6443,6 @@ window.selectAreaFilter = function (areaKey) {
   // 9B-2. DEDICATED WORKSHOP PERFORMANCE MATRIX (KABENG GR) IMPORTER
   // -------------------------------------------------------------------
   function initWsMatrixImporter() {
-    // Live Google Spreadsheet Sync for WS Performance Matrix
-    const btnSyncWs = document.getElementById('btn-sync-ws-sheet');
-    if (btnSyncWs) {
-      btnSyncWs.addEventListener('click', async () => {
-        const icon = document.getElementById('ws-sync-spin-icon');
-        const label = document.getElementById('ws-sync-label');
-        if (icon) icon.classList.add('spinning');
-        if (label) label.textContent = 'Menghubungkan Spreadsheet...';
-
-        try {
-          const resp = await fetch('data/dashboard_data.json?v=' + Date.now());
-          if (!resp.ok) throw new Error('Gagal mengambil data dari server');
-          const freshData = await resp.json();
-          if (freshData.ws_matrix_kabeng) {
-            dashboardData.ws_matrix_kabeng = freshData.ws_matrix_kabeng;
-            dashboardData.ws_matrix_excel = freshData.ws_matrix_excel;
-            renderWSPerformanceTable();
-            alert('✓ Sinkronisasi Berhasil! Data Workshop Performance Matrix (12 Bulan) telah dimutakhirkan secara real-time dari Spreadsheet.');
-          } else {
-            alert('ℹ Data WS Matrix telah mutakhir.');
-          }
-        } catch (err) {
-          alert('Gagal sinkronisasi data: ' + err.message);
-        } finally {
-          if (icon) icon.classList.remove('spinning');
-          if (label) label.textContent = 'Tarik dari Google Spreadsheet Live';
-        }
-      });
-    }
     const modal = document.getElementById('modal-ws-import');
     const btnOpen = document.getElementById('btn-open-ws-import');
     const btnClose = document.getElementById('btn-close-ws-modal');
@@ -6777,8 +6695,12 @@ window.selectAreaFilter = function (areaKey) {
             'kabeng': pendingKabengData
           };
 
-          // 2. Persist to localStorage
-          localStorage.setItem('bengkel_custom_ws_matrix', JSON.stringify(pendingKabengData));
+          // 2. Persist to localStorage (best-effort)
+          try {
+            localStorage.setItem('bengkel_custom_ws_matrix', JSON.stringify(pendingKabengData));
+          } catch (e) {
+            console.warn('localStorage ws_matrix save warning:', e);
+          }
 
           // 3. Bridge non-zero months to monthly_kpis (e.g. September)
           if (!dashboardData.monthly_kpis || typeof dashboardData.monthly_kpis !== 'object') {
@@ -6832,66 +6754,61 @@ window.selectAreaFilter = function (areaKey) {
             }
           });
 
-          // 4. Save permanently to Neon Postgres (/bengkel/api/snapshot?key=ws_matrix)
+          // 4. Save permanently to Neon Postgres (/api/snapshot?key=ws_matrix) FIRST
           let savedToDb = false;
+          let dbErrorMsg = '';
           try {
+            btnApply.innerHTML = 'Menyimpan ke Database Neon...';
             const dbRes = await fetch('api/snapshot?key=ws_matrix', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(pendingKabengData)
             });
             const dbJson = await dbRes.json().catch(() => ({}));
-            if (dbRes.ok && dbJson && dbJson.ok) savedToDb = true;
-          } catch (_) {}
-
-          // 5. Update file source badge in UI
-          const fileBadge = document.getElementById('ws-matrix-file-badge');
-          if (fileBadge) {
-            fileBadge.textContent = savedToDb
-              ? `Excel: ${pendingFile.name} (Neon DB Live)`
-              : `Excel: ${pendingFile.name} (Diperbarui)`;
-            fileBadge.className = 'tag-badge green';
-          }
-
-          // 5. Re-render table & executive charts
-          renderWSPerformanceTable();
-          if (STATE.year === '2026') {
-            renderExecutiveCards();
-            renderExecutiveTrendCharts();
-          }
-
-          // 6. Attempt server save in background (if PHP environment available)
-          try {
-            if (pendingFile) {
-              const formData = new FormData();
-              formData.append('ws_excel_file', pendingFile);
-              fetch('api/upload_ws_matrix.php', { method: 'POST', body: formData })
-                .then(res => res.json())
-                .then(data => {
-                  if (data && data.status === 'success') {
-                    console.log('WS Matrix saved permanently to server:', data.message);
-                  }
-                })
-                .catch(e => console.log('Static host mode, file saved in browser localStorage.'));
+            if (dbRes.ok && dbJson && dbJson.ok) {
+              savedToDb = true;
+              console.log('WS Matrix saved permanently to Neon DB.');
+            } else {
+              dbErrorMsg = dbJson.error || ('HTTP ' + dbRes.status);
             }
+          } catch (e) {
+            dbErrorMsg = e.message;
+          }
 
-            fetch('api/save_dashboard_data.php', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(dashboardData)
-            }).catch(e => { });
-          } catch (e) { }
+          // 5. Update file source badge in UI & re-render table/charts safely
+          try {
+            const fileBadge = document.getElementById('ws-matrix-file-badge');
+            if (fileBadge && pendingFile) {
+              fileBadge.textContent = savedToDb
+                ? `Excel: ${pendingFile.name} (Neon DB Live)`
+                : `Excel: ${pendingFile.name} (Lokal)`;
+              fileBadge.className = 'tag-badge green';
+            }
+            if (typeof renderWSPerformanceTable === 'function') renderWSPerformanceTable();
+            if (typeof STATE !== 'undefined' && STATE.year === '2026') {
+              if (typeof renderExecutiveCards === 'function') renderExecutiveCards();
+              if (typeof renderExecutiveTrendCharts === 'function') renderExecutiveTrendCharts();
+            }
+          } catch (renderErr) {
+            console.warn('WS Matrix render warning:', renderErr);
+          }
 
-          showWsStatus('success', `
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            <span><strong>Berhasil!</strong> Data Workshop Performance Matrix telah diperbarui dan aktif di dashboard.</span>
-          </div>
-        `);
+          if (savedToDb) {
+            btnApply.innerHTML = '✓ Tersimpan di Database Neon!';
+            showWsStatus('success', `
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Tersimpan di Database Neon!</strong> Semua perangkat otomatis membaca data terbaru ini.</span>
+              </div>
+            `);
+          } else {
+            btnApply.innerHTML = 'Tersimpan Lokal (DB Gagal)';
+            showWsStatus('error', `Gagal simpan ke Database Neon (${dbErrorMsg || 'unknown'}), data hanya tersimpan di browser ini.`);
+          }
 
           setTimeout(() => {
             closeWsModal();
-          }, 1200);
+          }, 1600);
 
         } catch (err) {
           console.error('Error applying WS data:', err);
@@ -7838,13 +7755,10 @@ window.selectAreaFilter = function (areaKey) {
   async function loadFunnellingData() {
     let serverFn = null;
     try {
-      const [dbFn, stFn] = await Promise.all([
-        fetchBengkelDbSnapshot('bengkel_funnelling', 2500),
-        fetch('data/funnelling_data.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
-      ]);
-      const dbTime = dbFn?.updated_at ? new Date(dbFn.updated_at).getTime() : 0;
-      const stTime = stFn?.updated_at ? new Date(stFn.updated_at).getTime() : 0;
-      serverFn = (dbFn && dbFn.monthly_summary && dbTime >= stTime) ? dbFn : (stFn || dbFn);
+      const res = await fetch('data/funnelling_data.json?v=' + Date.now(), { cache: 'no-store' });
+      if (res.ok) {
+        serverFn = await res.json();
+      }
     } catch (err) {
       console.warn('Could not load server funnelling_data.json:', err);
     }
@@ -9941,15 +9855,12 @@ window.selectAreaFilter = function (areaKey) {
   }
 
   async function loadBookingData() {
-    // 1. Load from Neon DB snapshot & static JSON in parallel
+    // 1. Load from local custom cache if available
     try {
-      const [dbBk, stBk] = await Promise.all([
-        fetchBengkelDbSnapshot('bengkel_booking', 2500),
-        fetch('data/booking_data.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
-      ]);
-      const dbTime = dbBk?.meta?.updated_at ? new Date(dbBk.meta.updated_at).getTime() : 0;
-      const stTime = stBk?.meta?.updated_at ? new Date(stBk.meta.updated_at).getTime() : 0;
-      bookingData = (dbBk && dbBk.channels && dbTime >= stTime) ? dbBk : (stBk || dbBk);
+      const localResp = await fetch('data/booking_data.json?v=' + Date.now(), { cache: 'no-store' });
+      if (localResp.ok) {
+        bookingData = await localResp.json();
+      }
     } catch (err) {
       console.warn('Could not load server booking_data.json, trying local cache:', err);
     }
@@ -13244,9 +13155,9 @@ _Generated automatically via Tunas Toyota Kiaracondong Aftersales Dashboard_`;
         note: 'Kendaraan yang memiliki hak gratis servis berkala T-Care aktif'
       },
 
-      // Section 5: Supervisor (SS)
+      // Section 5: Service Advisor (SS)
       {
-        category: 'PERFORMA SUPERVISOR (SS)',
+        category: 'PERFORMA SERVICE ADVISOR (SS)',
         icon: '👨‍🔧',
         name: 'SS Feryanto',
         base: mBase.ssFery,
