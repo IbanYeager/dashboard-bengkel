@@ -17,7 +17,8 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=7.0_ao_live_monitoring">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261204_navbar_v1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
@@ -244,6 +245,7 @@
         <div class="kpi-hero-number-row">
           <span class="kpi-giant-number" id="kpi-cpus-val">0</span>
           <span class="kpi-measurement-unit">Unit</span>
+          <span id="kpi-ue-total-inline" style="font-size: 11px; font-weight: 700; color: #334155; margin-left: 8px; background: #f1f5f9; border: 1px solid #e2e8f0; padding: 2px 8px; border-radius: 999px;" title="Total seluruh Unit Entry (termasuk CPUS, SBI, TWC, Internal)">Total UE: 0</span>
         </div>
         <div class="kpi-target-track">
           <div id="kpi-cpus-bar" class="kpi-target-fill" style="width: 0%; background: var(--corporate-navy);"></div>
@@ -357,6 +359,12 @@
           <button type="button" class="tab-nav-link active" data-target="pane-executive">
             Ringkasan Eksekutif &amp; Tren
           </button>
+          <button type="button" class="tab-nav-link" data-target="pane-carex">
+            Winback <span style="font-size: 9px; background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 8px; font-weight: 700; margin-left: 4px;">REKAP</span>
+          </button>
+          <button type="button" class="tab-nav-link" data-target="pane-daily">
+            Daily <span style="font-size: 9px; background: #dbeafe; color: #1d4ed8; padding: 1px 6px; border-radius: 8px; font-weight: 700; margin-left: 4px;">LIVE</span>
+          </button>
           <button type="button" class="tab-nav-link" data-target="pane-ws-matrix">
             WS Performance Matrix (12 Bulan)
           </button>
@@ -375,6 +383,9 @@
           <button type="button" class="tab-nav-link" data-target="pane-funnelling">
             Dashboard Funnelling
           </button>
+          <button type="button" class="tab-nav-link" data-target="pane-psdn">
+            PSDN <span style="font-size: 9px; background: #fee2e2; color: #b91c1c; padding: 1px 6px; border-radius: 8px; font-weight: 700; margin-left: 4px;">KPI PART</span>
+          </button>
           <button type="button" class="tab-nav-link" data-target="pane-booking">
             Booking
           </button>
@@ -390,8 +401,14 @@
           <button type="button" class="tab-nav-link" data-target="pane-ao">
             AO Report <span style="font-size: 9px; background: #dcfce7; color: #166534; padding: 1px 6px; border-radius: 8px; font-weight: 700; margin-left: 4px;">LIVE</span>
           </button>
+          <button type="button" class="tab-nav-link" data-target="pane-ar-bengkel">
+            AR Bengkel
+          </button>
           <button type="button" class="tab-nav-link" data-target="pane-explorer">
             Data Explorer PKB
+          </button>
+          <button type="button" class="tab-nav-link" data-target="pane-expense-dealer">
+            Expense Dealer
           </button>
         </nav>
       </div>
@@ -596,10 +613,6 @@
             <p style="margin-top: 4px;">46 Indikator Kinerja Utama Bengkel: Volume Servis, Realisasi Revenue, Gross Profit, Opex &amp; PBT, Produktivitas, serta Kualitas Layanan</p>
           </div>
           <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-            <button type="button" class="btn-sync-ws" id="btn-sync-ws-sheet" style="display: inline-flex; align-items: center; gap: 7px; padding: 7px 15px; background: #2563eb; color: #ffffff; border: 1px solid #1d4ed8; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.12); transition: all 0.2s ease;" title="Tarik pembaruan data WS Matrix langsung dari Google Spreadsheet">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" id="ws-sync-spin-icon"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-              <span id="ws-sync-label">Tarik dari Google Spreadsheet Live</span>
-            </button>
             <button type="button" class="btn-import-ws" id="btn-open-ws-import" style="display: inline-flex; align-items: center; gap: 7px; padding: 7px 15px; background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #ffffff; border: 1px solid #059669; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.12); transition: all 0.2s ease;">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -1801,6 +1814,9 @@
           </div>
         </div>
       </div>
+
+      <!-- SECTION 1.5: KALENDER BOOKING SERVIS BULAN BERJALAN -->
+      <div id="booking-calendar-mount"></div>
 
       <!-- SECTION 2: TABEL DATA BULANAN LENGKAP (LANGSUNG TERBUKA TANPA KLIK) -->
       <div class="funnel-card" style="margin-top: 24px;">
@@ -3523,12 +3539,514 @@
 
     </div>
 
+    <!-- TAB: AR BENGKEL (PIUTANG SERVIS & SPAREPART) -->
+    <div id="pane-ar-bengkel" class="tab-pane-container">
+      <div id="sec-ar-bengkel" style="margin-bottom: 30px;">
+        <!-- Bengkel Header Toolbar -->
+        <div style="background: linear-gradient(135deg, #065f46 0%, #10b981 100%); border-radius: 14px; padding: 20px 24px; color: #ffffff; margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; box-shadow: 0 4px 14px rgba(16,185,129,0.2);">
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(255,255,255,0.2); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; font-size: 22px;">
+              <i class="fa-solid fa-wrench"></i>
+            </div>
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <h2 style="margin: 0; font-size: 18px; font-weight: 800; color: #ffffff;">AR Bengkel &bull; Piutang Servis &amp; Suku Cadang (Workshop)</h2>
+                <span style="background: rgba(255,255,255,0.2); color: #ffffff; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;">Live Google Sheets</span>
+              </div>
+              <p style="margin: 4px 0 0; font-size: 12px; color: #d1fae5;">
+                Monitoring saldo piutang servis pelanggan/fleet/asuransi, status overdue aging piutang, dan penagihan kasir bengkel.
+              </p>
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <button type="button" id="btn-sync-ar-live"
+              style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: rgba(255,255,255,0.18); color: #ffffff; border: 1px solid rgba(255,255,255,0.35); border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;">
+              <i class="fa-solid fa-rotate"></i>
+              Sinkronkan AR dari Google Sheets
+            </button>
+            <a href="https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=812990235"
+              target="_blank" rel="noopener noreferrer"
+              style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #ffffff; color: #065f46; border-radius: 8px; font-size: 12px; font-weight: 700; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              Buka Sheet AR Bengkel
+            </a>
+          </div>
+        </div>
+
+        <!-- Bengkel 4 KPI Cards -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px;">
+          <div style="background: #ffffff; border: 1px solid #a7f3d0; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(16,185,129,0.06);">
+            <div style="font-size: 11px; font-weight: 700; color: #047857; text-transform: uppercase;">TOTAL PIUTANG BENGKEL (BALANCE)</div>
+            <div style="font-size: 22px; font-weight: 800; color: #047857; margin: 6px 0 2px;" id="ar-bk-kpi-bal">Rp 0</div>
+            <div style="font-size: 11px; color: #059669; font-weight: 600;">Sisa saldo belum tertagih</div>
+          </div>
+          <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+            <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">TOTAL NILAI INVOICE</div>
+            <div style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 6px 0 2px;" id="ar-bk-kpi-inv">Rp 0</div>
+            <div style="font-size: 11px; color: #64748b;">Total invoice servis terbit</div>
+          </div>
+          <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+            <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">JUMLAH FAKTUR PIUTANG</div>
+            <div style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 6px 0 2px;" id="ar-bk-kpi-count">0 Faktur</div>
+            <div style="font-size: 11px; color: #64748b;">Total transaksi belum lunas</div>
+          </div>
+          <div style="background: #ffffff; border: 1px solid #fecaca; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(220,38,38,0.06);">
+            <div style="font-size: 11px; font-weight: 700; color: #dc2626; text-transform: uppercase;">TAGIHAN OVERDUE (JATUH TEMPO)</div>
+            <div style="font-size: 22px; font-weight: 800; color: #dc2626; margin: 6px 0 2px;" id="ar-bk-kpi-overdue-count">0 Faktur</div>
+            <div style="font-size: 11px; color: #ef4444; font-weight: 600;">Tagihan melewati tanggal jatuh tempo</div>
+          </div>
+        </div>
+
+        <!-- Bengkel Table Card -->
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.05);">
+          <div style="padding: 14px 18px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: #f8fafc;">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex: 1; max-width: 650px;">
+              <input type="text" id="ar-bk-filter-search" placeholder="Cari No Polisi, Customer, No Invoice, Remark..."
+                style="padding: 7px 12px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; flex: 1; min-width: 200px;">
+              <select id="ar-bk-filter-aging" style="padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;">
+                <option value="all">Semua Status Aging</option>
+                <option value="not_overdue">Not Overdue (Belum Jatuh Tempo)</option>
+                <option value="overdue">Semua Overdue</option>
+                <option value="1-7">Overdue 1-7 Hari</option>
+                <option value="8-14">Overdue 8-14 Hari</option>
+                <option value="15-30">Overdue 15-30 Hari</option>
+                <option value="31-45">Overdue 31-45 Hari</option>
+                <option value="46-90">Overdue 46-90 Hari</option>
+                <option value="91-180">Overdue 91-180 Hari</option>
+                <option value="gt30">Semua Overdue &gt; 30 Hari</option>
+              </select>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 11.5px; color: #64748b;">Tampilkan:</span>
+              <select id="ar-bk-page-size" style="padding: 6px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;">
+                <option value="10">10</option>
+                <option value="25" selected>25</option>
+                <option value="50">50</option>
+                <option value="all">Semua</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 12px;">
+              <thead>
+                <tr style="background: #f1f5f9; border-bottom: 1.5px solid #cbd5e1; color: #475569; font-size: 11.5px; text-transform: uppercase;">
+                  <th style="padding: 10px 12px; text-align: center; width: 40px;">No</th>
+                  <th style="padding: 10px 12px;">No Invoice</th>
+                  <th style="padding: 10px 12px;">Tgl Transaksi</th>
+                  <th style="padding: 10px 12px;">Jatuh Tempo</th>
+                  <th style="padding: 10px 12px;">No Polisi</th>
+                  <th style="padding: 10px 12px;">Customer</th>
+                  <th style="padding: 10px 12px; text-align: right;">Nilai Invoice</th>
+                  <th style="padding: 10px 12px; text-align: right;">Sisa Piutang (Balance)</th>
+                  <th style="padding: 10px 12px; text-align: center;">Kategori Aging</th>
+                  <th style="padding: 10px 12px;">Remark / Keterangan</th>
+                </tr>
+              </thead>
+              <tbody id="ar-bk-table-tbody">
+                <!-- Rendered via assets/js/ar_finance.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <div style="padding: 12px 18px; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: #f8fafc;">
+            <div style="font-size: 12px; color: #64748b;" id="ar-bk-pagination-info">Menampilkan 0 data</div>
+            <div style="display: flex; gap: 6px;">
+              <button type="button" id="ar-bk-btn-prev" style="padding: 5px 12px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; font-size: 12px; cursor: pointer;">&larr; Sebelumnya</button>
+              <button type="button" id="ar-bk-btn-next" style="padding: 5px 12px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; font-size: 12px; cursor: pointer;">Berikutnya &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Clean Corporate Footer -->
     <footer class="corporate-footer">
       <div>
         <strong>Tunas Toyota Kiaracondong (Branch #146)</strong> — Sistem Manajemen Kinerja Aftersales
       </div>
     </footer>
+
+  <!-- TAB: DAILY MONITORING (Sheet "biweekly", GID: 891349423) -->
+  <div id="pane-daily" class="tab-pane-container">
+    <div class="ao-monitoring-header">
+      <div class="ao-monitoring-left">
+        <div class="ao-live-indicator">
+          <span class="ao-pulsing-dot"></span>
+          <span class="ao-live-status-text">LIVE MONITORING SPREADSHEET &bull; Sheet "biweekly" (GID: 891349423)</span>
+        </div>
+        <div class="ao-outlet-tag">Tunas Toyota Kiara Condong</div>
+        <div class="ao-last-update-tag" id="daily-last-update-tag">Terakhir: Baru saja</div>
+      </div>
+      <div class="ao-monitoring-controls">
+        <div class="ao-sheet-mode-group">
+          <span class="ao-mode-label">Mode Sheet:</span>
+          <select id="daily-sheet-mode-select" class="ao-mode-select" title="Pilih mode tampilan Google Sheets">
+            <option value="edit" selected>Interaktif (Full Sheet)</option>
+            <option value="minimal">Minimal (Tanpa Menu Bar)</option>
+            <option value="htmlembed">HTML Cepat (Monitor Ringan)</option>
+          </select>
+        </div>
+        <button type="button" class="ao-action-btn" id="daily-btn-refresh-sheet" title="Muat ulang spreadsheet">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          Muat Ulang
+        </button>
+        <button type="button" class="ao-action-btn" id="daily-btn-fullscreen" title="Layar penuh">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          Layar Penuh
+        </button>
+        <a href="https://docs.google.com/spreadsheets/d/1-x2tUD2B736V21nHjuQjS0AoZW41lAiXcfWGUf2wzeA/edit?gid=891349423#gid=891349423" target="_blank" rel="noopener noreferrer" class="ao-action-btn ao-btn-open-ext" title="Buka Sheet biweekly di Google Sheets">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Buka Sheet Biweekly
+        </a>
+      </div>
+    </div>
+
+    <div class="ao-iframe-wrapper" id="daily-iframe-wrapper">
+      <div class="ao-iframe-loading" id="daily-iframe-loading">
+        <div class="ao-spinner"></div>
+        <span>Menghubungkan langsung ke Google Sheets "biweekly"...</span>
+      </div>
+      <iframe
+        id="daily-google-sheet-frame"
+        src="https://docs.google.com/spreadsheets/d/1-x2tUD2B736V21nHjuQjS0AoZW41lAiXcfWGUf2wzeA/edit?gid=891349423#gid=891349423"
+        title="Google Spreadsheet Daily Monitoring Biweekly"
+        loading="lazy"
+        allow="clipboard-read; clipboard-write"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <div class="ao-embed-footer-tip">
+      <span>💡 <strong>Tips Monitoring:</strong> Tampilan di atas terhubung langsung ke sheet Google Sheets <em>biweekly</em>. Jika tampilan belum muncul karena izin akun Google di browser, pastikan Anda sudah login Google yang memiliki akses ke spreadsheet tersebut atau klik <strong>"Buka Sheet Biweekly"</strong>.</span>
+    </div>
+  </div>
+
+  <!-- TAB: PSDN (REPORT KPI PART - 2026) -->
+  <div id="pane-psdn" class="tab-pane-container">
+    <section class="card" style="padding: 18px 20px; margin-bottom: 18px;">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px;">
+        <div>
+          <h2 id="psdn-sheet-title" style="margin: 0; font-size: 16px; font-weight: 800; color: #0f172a;">KIARA CONDONG (140400 - 146) — REPORT KPI PART - 2026</h2>
+          <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap;">
+            <span id="psdn-file-badge" class="tag-badge green" style="font-weight: 700;">File: PSDN GR-okt.xlsx</span>
+            <span style="font-size: 11px; color: #64748b;">Update data dilakukan melalui impor file Excel PSDN (.xlsx)</span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <input type="file" id="psdn-excel-input" accept=".xlsx,.xls" style="display: none;">
+          <button type="button" id="btn-import-psdn" style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 8px; border: none; background: #16a34a; color: #ffffff; font-weight: 700; font-size: 12px; cursor: pointer; box-shadow: 0 2px 6px rgba(22,163,74,0.25);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <span>Impor Excel PSDN (.xlsx)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 KPI Summary Cards (Red Rows) -->
+      <div id="psdn-kpi-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px;"></div>
+
+      <!-- Filter Controls -->
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;">
+        <input type="text" id="psdn-search-input" placeholder="Cari indikator PSDN / Part / TMO / Inventory..." style="padding: 7px 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 12px; min-width: 260px;">
+        <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #b91c1c; cursor: pointer;">
+          <input type="checkbox" id="psdn-only-red-toggle">
+          <span>Tampilkan Hanya Baris Merah (5 KPI Grafik)</span>
+        </label>
+      </div>
+
+      <!-- Excel-Identical Table -->
+      <div style="overflow-x: auto; border: 1px solid #cbd5e1; border-radius: 10px; max-height: 540px; overflow-y: auto;">
+        <table id="psdn-excel-table" style="width: 100%; border-collapse: collapse; min-width: 1080px;">
+          <thead style="position: sticky; top: 0; z-index: 3; background: #002060; color: #ffffff;">
+            <tr>
+              <th style="position: sticky; left: 0; z-index: 4; background: #002060; text-align: left; padding: 9px 12px; font-size: 11.5px; font-weight: 800; border-right: 1px solid rgba(255,255,255,0.2);">140400 - 146</th>
+              <th style="text-align: right; padding: 9px 10px; font-size: 11.5px;">Jan</th>
+              <th style="text-align: right; padding: 9px 10px; font-size: 11.5px;">Feb</th>
+              <th style="text-align: right; padding: 9px 10px; font-size: 11.5px;">Mar</th>
+              <th style="text-align: right; padding: 9px 10px; font-size: 11.5px;">Apr</th>
+              <th style="text-align: right; padding: 9px 10px; font-size: 11.5px;">Mei</th>
+              <th style="text-align: right; padding: 9px 10px; font-size: 11.5px;">Jun</th>
+              <th style="text-align: right; padding: 9px 10px; font-size: 11.5px;">Jul</th>
+              <th style="text-align: right; padding: 9px 10px; font-size: 11.5px;">Agt</th>
+              <th style="text-align: right; padding: 9px 10px; font-size: 11.5px;">Sep</th>
+              <th style="text-align: right; padding: 9px 10px; font-size: 11.5px;">Okt</th>
+              <th style="text-align: right; padding: 9px 10px; font-size: 11.5px;">Nov</th>
+              <th style="text-align: right; padding: 9px 10px; font-size: 11.5px;">Des</th>
+              <th style="text-align: right; padding: 9px 10px; font-size: 11.5px; border-left: 1px solid rgba(255,255,255,0.25);">Summary</th>
+            </tr>
+          </thead>
+          <tbody id="psdn-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4 Charts Below Table (From Red-Highlighted Rows) -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 18px;">
+      <section style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 18px 20px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);">
+        <h3 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 800; color: #0f172a;">PSDN % Bulanan vs Target (100%)</h3>
+        <p style="margin: 0 0 12px 0; font-size: 11.5px; color: #64748b;">Realisasi Purchase Part PSDN % (12 Bulan Jan–Des)</p>
+        <div style="height: 270px; position: relative;"><canvas id="chart-psdn-pct"></canvas></div>
+      </section>
+
+      <section style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 18px 20px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);">
+        <h3 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 800; color: #0f172a;">Service Rate (%) &amp; Fill Rate (%)</h3>
+        <p style="margin: 0 0 12px 0; font-size: 11.5px; color: #64748b;">Tren bulanan pemenuhan Order Item &amp; Work Order (12 Bulan Jan–Des)</p>
+        <div style="height: 270px; position: relative;"><canvas id="chart-psdn-service-fill"></canvas></div>
+      </section>
+
+      <section style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 18px 20px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);">
+        <h3 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 800; color: #0f172a;">Gross Profit Ratio (Part + TMO) %</h3>
+        <p style="margin: 0 0 12px 0; font-size: 11.5px; color: #64748b;">Tren margin Gross Profit Part + TMO bulanan (12 Bulan Jan–Des)</p>
+        <div style="height: 270px; position: relative;"><canvas id="chart-psdn-gp-ratio"></canvas></div>
+      </section>
+
+      <section style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 18px 20px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);">
+        <h3 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 800; color: #0f172a;">TMO % Bulanan vs Target (100%)</h3>
+        <p style="margin: 0 0 12px 0; font-size: 11.5px; color: #64748b;">Pencapaian TMO % terhadap target bulanan (12 Bulan Jan–Des)</p>
+        <div style="height: 270px; position: relative;"><canvas id="chart-psdn-tmo-pct"></canvas></div>
+      </section>
+    </div>
+  </div>
+
+    <!-- TAB: EXPENSE DEALER (START 2024) -->
+    <div id="pane-expense-dealer" class="tab-pane-container">
+      <div style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); border-radius: 12px; padding: 16px 20px; color: #fff; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; font-size: 18px;">
+            <i class="fa-solid fa-file-invoice-dollar"></i>
+          </div>
+          <div>
+            <h2 style="margin: 0; font-size: 16px; font-weight: 800;">EXPENSE DEALER (START 2024)</h2>
+            <p style="margin: 2px 0 0 0; font-size: 12px; color: #cbd5e1;">Tren pencapaian aktual bulanan per pos biaya dealer (2024 &ndash; 2026) vs Budget</p>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <select id="exp-filter-year" style="padding: 6px 10px; font-size: 12px; font-weight: 700; border-radius: 6px; border: 1px solid rgba(255,255,255,0.25); background: #fff; color: #0f172a; cursor: pointer;">
+            <option value="2026" selected>Tahun 2026</option>
+            <option value="2025">Tahun 2025</option>
+            <option value="2024">Tahun 2024</option>
+          </select>
+          <select id="exp-filter-category" style="padding: 6px 10px; font-size: 12px; font-weight: 700; border-radius: 6px; border: 1px solid rgba(255,255,255,0.25); background: #fff; color: #0f172a; cursor: pointer; max-width: 240px;">
+            <option value="ALL">Semua Pos (Total Expense)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px;">
+        <div class="executive-panel" style="padding: 14px 16px; border-top: 3px solid #2563eb;">
+          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Total Aktual</div>
+          <div id="exp-kpi-actual" style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 4px 0;">Rp 0</div>
+          <div id="exp-kpi-actual-sub" style="font-size: 11px; color: #64748b;">-</div>
+        </div>
+        <div class="executive-panel" style="padding: 14px 16px; border-top: 3px solid #64748b;">
+          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Total Budget</div>
+          <div id="exp-kpi-budget" style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 4px 0;">Rp 0</div>
+          <div id="exp-kpi-budget-sub" style="font-size: 11px; color: #64748b;">-</div>
+        </div>
+        <div class="executive-panel" style="padding: 14px 16px; border-top: 3px solid #10b981;">
+          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Selisih (Actual vs Budget)</div>
+          <div id="exp-kpi-var" style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 4px 0;">Rp 0</div>
+          <div id="exp-kpi-var-sub" style="font-size: 11px; color: #64748b;">-</div>
+        </div>
+        <div class="executive-panel" style="padding: 14px 16px; border-top: 3px solid #d97706;">
+          <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Rata-Rata Aktual / Bulan</div>
+          <div id="exp-kpi-avg" style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 4px 0;">Rp 0</div>
+          <div id="exp-kpi-avg-sub" style="font-size: 11px; color: #64748b;">-</div>
+        </div>
+      </div>
+
+      <div class="executive-panel" style="margin-bottom: 18px;">
+        <div class="panel-title-block flex-between" style="flex-wrap: wrap; gap: 8px;">
+          <div>
+            <h3 style="margin: 0;">TREN PENCAPAIAN AKTUAL PER BULAN (2024 VS 2025 VS 2026)</h3>
+            <p style="margin: 2px 0 0 0; font-size: 11.5px; color: #64748b;">Perbandingan tren naik/turun realisasi aktual bulanan setiap tahun berdasarkan pos expense terpilih</p>
+          </div>
+          <span class="chart-badge-total" id="exp-trend-badge">Total Semua Expense</span>
+        </div>
+        <div class="chart-canvas-shell" style="height: 320px; position: relative;">
+          <canvas id="chart-expense-yearly-trend"></canvas>
+        </div>
+      </div>
+
+      <div class="executive-panel" style="margin-bottom: 18px;">
+        <div class="panel-title-block flex-between" style="flex-wrap: wrap; gap: 8px;">
+          <div>
+            <h3 style="margin: 0;">AKTUAL VS BUDGET PER POS EXPENSE (16 KATEGORI)</h3>
+            <p style="margin: 2px 0 0 0; font-size: 11.5px; color: #64748b;">Peringkat realisasi aktual vs budget dari seluruh komponen biaya dealer pada tahun terpilih</p>
+          </div>
+          <span class="chart-badge-total" id="exp-cat-badge">Tahun 2026 (16 Pos)</span>
+        </div>
+        <div class="chart-canvas-shell" style="height: 500px; position: relative;">
+          <canvas id="chart-expense-categories"></canvas>
+        </div>
+      </div>
+
+      <div class="table-viewport-card">
+        <div class="table-header-stripe flex-between">
+          <div>
+            <h3 style="margin: 0; font-size: 14px; font-weight: 700; color: #0f172a;">Rekap Aktual Bulanan Expense Dealer (Januari &ndash; Desember)</h3>
+            <span style="font-size: 11px; color: #64748b;">Sumber: DATA EXPENSE DEALER START 2024.xlsx (nilai dalam Juta Rp / Total dalam Rp penuh)</span>
+          </div>
+        </div>
+        <div class="table-scroller">
+          <table class="corporate-data-table">
+            <thead>
+              <tr>
+                <th style="width: 40px; text-align: center;">No</th>
+                <th style="min-width: 210px;">Pos Expense</th>
+                <th class="numeric">Jan</th><th class="numeric">Feb</th><th class="numeric">Mar</th><th class="numeric">Apr</th>
+                <th class="numeric">Mei</th><th class="numeric">Jun</th><th class="numeric">Jul</th><th class="numeric">Agu</th>
+                <th class="numeric">Sep</th><th class="numeric">Okt</th><th class="numeric">Nov</th><th class="numeric">Des</th>
+                <th class="numeric" style="background: #eff6ff; color: #1d4ed8;">Total Tahun</th>
+              </tr>
+            </thead>
+            <tbody id="expense-dealer-tbody"></tbody>
+            <tfoot id="expense-dealer-tfoot"></tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+    <!-- TAB: MONITORING CARE-X (REKAP SHEET) -->
+    <div id="pane-carex" class="tab-pane-container">
+      <div class="executive-panel" style="margin-bottom: 18px; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff; border: 1px solid #334155;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+              <span style="background: #f59e0b; color: #0f172a; font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 6px;">REKAP SHEET LIVE</span>
+              <span id="carex-sync-status" style="font-size: 11px; color: #4ade80; font-weight: 700;">Menyinkronkan...</span>
+            </div>
+            <h3 style="margin: 0; color: #ffffff; font-size: 17px;">Winback (Care-X, Win Back &amp; T-Care Xtra Rekap)</h3>
+            <p style="margin: 4px 0 0 0; font-size: 12px; color: #cbd5e1;">Rekapitulasi Potensi vs CAI per Kecamatan Kota Bandung &amp; 8 Target FOA (Juli – Desember)</p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <button type="button" id="btn-sync-carex" style="background: #2563eb; color: #ffffff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;">
+              Sync Live
+            </button>
+            <a href="https://docs.google.com/spreadsheets/d/12MTilr_UnNUIS-mt7qMA_NAgUBInz2HT/edit?gid=868811077#gid=868811077" target="_blank" rel="noopener noreferrer" style="background: #10b981; color: #ffffff; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700;">
+              Buka Sheet REKAP &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="carex-prog-btn active" data-prog="carex" style="padding: 8px 14px; border-radius: 10px; border: 1px solid #1e3a8a; font-size: 12.5px; font-weight: 800; cursor: pointer; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #ffffff; display: inline-flex; align-items: center; gap: 6px;">
+            <span>Care-X</span> <span class="carex-pill-pct" style="font-size: 10px; opacity: 0.85; background: rgba(255,255,255,0.16); padding: 1px 6px; border-radius: 6px;">-</span>
+          </button>
+          <button type="button" class="carex-prog-btn" data-prog="winback" style="padding: 8px 14px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 12.5px; font-weight: 800; cursor: pointer; background: #ffffff; color: #334155; display: inline-flex; align-items: center; gap: 6px;">
+            <span>Win Back</span> <span class="carex-pill-pct" style="font-size: 10px; opacity: 0.75;">-</span>
+          </button>
+          <button type="button" class="carex-prog-btn" data-prog="tcarextra" style="padding: 8px 14px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 12.5px; font-weight: 800; cursor: pointer; background: #ffffff; color: #334155; display: inline-flex; align-items: center; gap: 6px;">
+            <span>T-Care Xtra</span> <span class="carex-pill-pct" style="font-size: 10px; opacity: 0.75;">-</span>
+          </button>
+          <button type="button" class="carex-prog-btn" data-prog="leadsolx" style="padding: 8px 14px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 12.5px; font-weight: 800; cursor: pointer; background: #ffffff; color: #334155; display: inline-flex; align-items: center; gap: 6px;">
+            <span>Leads OLX</span> <span class="carex-pill-pct" style="font-size: 10px; opacity: 0.75;">-</span>
+          </button>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <select id="carex-foa-filter" style="padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 12px; font-weight: 700;">
+            <option value="all">Semua 30 Kecamatan</option>
+            <option value="foa8">8 Target FOA</option>
+            <option value="other22">22 Kecamatan Lainnya</option>
+          </select>
+          <input type="text" id="carex-search-input" placeholder="Cari kecamatan..." style="padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 12px; min-width: 170px;" />
+        </div>
+      </div>
+
+      <div class="kpi-grid-4" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px;">
+        <div class="executive-panel" style="padding: 16px 18px; border-top: 3px solid #0f172a;">
+          <div id="carex-kpi-pot-label" style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase;">Total Potensi (30 Kec)</div>
+          <div id="carex-kpi-pot-val" style="font-size: 26px; font-weight: 900; color: #0f172a; margin-top: 4px;">0</div>
+          <div style="font-size: 11px; color: #64748b; margin-top: 4px;">Periode Juli – Desember</div>
+        </div>
+        <div class="executive-panel" style="padding: 16px 18px; border-top: 3px solid #2563eb;">
+          <div style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase;">Total CAI (30 Kec)</div>
+          <div id="carex-kpi-cai-val" style="font-size: 26px; font-weight: 900; color: #2563eb; margin-top: 4px;">0</div>
+          <div id="carex-kpi-cai-pct" style="font-size: 11.5px; font-weight: 800; color: #15803d; margin-top: 2px;">0%</div>
+          <div style="height: 6px; background: #e2e8f0; border-radius: 99px; margin-top: 8px; overflow: hidden;">
+            <div id="carex-kpi-cai-bar" style="height: 100%; width: 0%; background: linear-gradient(90deg, #2563eb, #10b981); border-radius: 99px; transition: width 0.4s ease;"></div>
+          </div>
+        </div>
+        <div class="executive-panel" style="padding: 16px 18px; background: linear-gradient(135deg, #fffbeb 0%, #fff7ed 100%); border-color: #fdba74; border-top: 3px solid #ea580c;">
+          <div style="font-size: 11px; font-weight: 800; color: #9a3412; text-transform: uppercase;">Fokus 8 Target FOA</div>
+          <div id="carex-kpi-foa-val" style="font-size: 24px; font-weight: 900; color: #c2410c; margin-top: 4px;">0 / 0</div>
+          <div id="carex-kpi-foa-pct" style="font-size: 11.5px; font-weight: 800; color: #9a3412; margin-top: 2px;">0%</div>
+          <div style="height: 6px; background: #fed7aa; border-radius: 99px; margin-top: 8px; overflow: hidden;">
+            <div id="carex-kpi-foa-bar" style="height: 100%; width: 0%; background: #ea580c; border-radius: 99px; transition: width 0.4s ease;"></div>
+          </div>
+        </div>
+        <div class="executive-panel" style="padding: 16px 18px; border-top: 3px solid #64748b;">
+          <div style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase;">22 Kecamatan Lainnya</div>
+          <div id="carex-kpi-other-val" style="font-size: 24px; font-weight: 900; color: #334155; margin-top: 4px;">0 / 0</div>
+          <div id="carex-kpi-other-pct" style="font-size: 11.5px; font-weight: 700; color: #64748b; margin-top: 2px;">0%</div>
+          <div style="height: 6px; background: #e2e8f0; border-radius: 99px; margin-top: 8px; overflow: hidden;">
+            <div id="carex-kpi-other-bar" style="height: 100%; width: 0%; background: #475569; border-radius: 99px; transition: width 0.4s ease;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 18px;">
+        <div class="executive-panel" style="padding: 16px 18px;">
+          <div style="font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 10px;">Tren Bulanan Potensi vs CAI &amp; Rasio %</div>
+          <div style="height: 230px; position: relative;">
+            <canvas id="chart-carex-monthly"></canvas>
+          </div>
+        </div>
+        <div class="executive-panel" style="padding: 16px 18px;">
+          <div style="font-size: 13px; font-weight: 800; color: #9a3412; margin-bottom: 10px;">Performa 8 Fokus Kecamatan FOA (Jul–Des)</div>
+          <div style="height: 230px; position: relative;">
+            <canvas id="chart-carex-foa"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 18px;">
+        <div class="executive-panel" style="padding: 16px 18px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+            <div style="font-size: 13px; font-weight: 800; color: #0f172a;">Retensi T-Care per Kunjungan (1st – 8th)</div>
+            <div id="retensi-visit-badges" style="display: flex; gap: 6px; flex-wrap: wrap; font-size: 11px;"></div>
+          </div>
+          <div style="height: 240px; position: relative;">
+            <canvas id="chart-retensi-visits"></canvas>
+          </div>
+        </div>
+        <div class="executive-panel" style="padding: 16px 18px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+            <div>
+              <div style="font-size: 13px; font-weight: 800; color: #9a3412;">Retensi T-Care 8 Kecamatan FOA (Same Outlet vs Own Sales)</div>
+              <div id="retensi-foa-summary" style="font-size: 11px; color: #64748b; font-weight: 700; margin-top: 2px;"></div>
+            </div>
+            <select id="retensi-tier-select" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 11px; font-weight: 700;">
+              <option value="total">Total Retensi</option>
+              <option value="tcare">T-Care</option>
+              <option value="lite">T-Care Lite</option>
+              <option value="litePlus">T-Care Lite+</option>
+            </select>
+          </div>
+          <div style="height: 240px; position: relative;">
+            <canvas id="chart-retensi-foa"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="executive-panel">
+        <div class="panel-title-block" style="margin-bottom: 12px;">
+          <h3 id="carex-table-title" style="margin: 0; font-size: 14.5px; color: #0f172a;">REKAP CARE-X — KECAMATAN KOTA BANDUNG (JULI – DESEMBER)</h3>
+        </div>
+        <div class="table-responsive-shell" style="overflow-x: auto;">
+          <table class="corporate-data-table" style="font-size: 11.5px; width: 100%; border-collapse: collapse;">
+            <thead id="carex-rekap-thead"></thead>
+            <tbody id="carex-rekap-tbody"></tbody>
+            <tfoot id="carex-rekap-tfoot"></tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
 
   </main>
 
@@ -4430,6 +4948,12 @@
     </div>
   </div>
 
-  <script src="assets/js/dashboard.js?v=17.0_booking_live_sync"></script>
+  <script src="assets/js/dashboard.js?v=20261216_tab_persist_v2"></script>
+  <script src="assets/js/booking_calendar.js?v=20261204_cal_v1"></script>
+  <script src="assets/js/ar_finance.js?v=20261204_ar_aging_v1"></script>
+  <script src="assets/js/psdn.js?v=20261212_psdn_v1"></script>
+  <script src="assets/js/daily_sheet.js?v=20261212_daily_v1"></script>
+  <script src="assets/js/expense_dealer.js?v=20261215_v2"></script>
+  <script src="assets/js/carex_rekap.js?v=20261217_v4"></script>
 </body>
 </html>
