@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tunas Toyota Kiaracondong — Aftersales Intelligence Dashboard</title>
+  <link rel="icon" type="image/png" href="../favicon.png?v=20261202">
+  <link rel="apple-touch-icon" href="../favicon.png?v=20261202">
   <meta name="description" content="Dashboard Eksekutif Kinerja Bengkel Tunas Toyota Kiaracondong. Monitoring realisasi CPUS, Revenue, T-Care, dan Service Advisor.">
   <script>
     (function() {
@@ -18,11 +20,148 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/css/style.css?v=20261204_navbar_v1">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="assets/js/chart-datalabels-global.js?v=20261210_no_dup_v2"></script>
+  <script src="../assets/js/universal_chart_targets.js?v=20261214_uct_v2"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <!-- Dedicated Sub-Header Dashboard Switcher Styles -->
+  <style>
+    .portal-subnav-bar {
+      background: #ffffff;
+      border-bottom: 1.5px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .portal-subnav-container {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 9px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .portal-subnav-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .portal-subnav-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #15803d;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .portal-subnav-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+    }
+    .portal-subnav-actions {
+      display: inline-flex;
+      align-items: center;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      gap: 4px;
+    }
+    .portal-pill-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #64748b;
+      text-decoration: none;
+      background: transparent;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      white-space: nowrap;
+    }
+    .portal-pill-tab:hover {
+      color: #0f172a;
+      background: #ffffff;
+    }
+    .portal-pill-tab.active.dealer {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+    .portal-pill-tab.active.bengkel {
+      background: #16a34a;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+    }
+
+    .portal-pill-tab.finance:hover {
+      color: #0284c7;
+    }
+    .portal-pill-tab.ao-report:hover {
+      color: #059669;
+    }
+    .portal-pill-tab.active svg {
+      stroke: #ffffff;
+    }
+    .floating-portal-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25), 0 2px 6px rgba(0,0,0,0.1);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+    }
+    .floating-portal-btn:hover {
+      transform: translateY(-2px);
+      background: #1e293b;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
+      color: #ffffff;
+    }
+    @media (max-width: 992px) {
+      .portal-subnav-container {
+        padding: 8px 16px;
+      }
+      .portal-subnav-actions {
+        width: 100%;
+      }
+      .portal-pill-tab {
+        flex: 1;
+        justify-content: center;
+        padding: 6px 12px;
+        font-size: 11px;
+      }
+      .floating-portal-btn {
+        bottom: 16px;
+        right: 16px;
+        padding: 8px 14px;
+        font-size: 11px;
+      }
+    }
+  </style>
+
 </head>
 <body>
 
@@ -52,6 +191,7 @@
           <div class="branch-title-row">
             <h1 class="branch-name-title">BENGKEL KIARACONDONG</h1>
             <span class="branch-code-badge">BRANCH #146</span>
+            <span class="branch-code-badge" style="background: #eef2ff; color: #1e3a8a; border-color: #c7d2fe;" title="Kepala Cabang Tunas Toyota Kiaracondong">Kepala Cabang: Dendi Holius</span>
           </div>
           <span class="branch-subtext">Aftersales Executive Intelligence & Performance Monitoring</span>
         </div>
@@ -90,9 +230,76 @@
           <span class="btn-sync-text">Impor / Update Data</span>
           <span class="btn-sync-text-mobile">Update</span>
         </button>
+
+        <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit" target="_blank" rel="noopener noreferrer" class="btn-sheet-link" title="Buka Master Google Spreadsheet Aftersales / Bengkel (DASH KIARACONDONG 24-26)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> <span>Buka Master Spreadsheet</span></a>
       </div>
     </div>
   </header>
+
+  <!-- Dedicated Sub-Header Dashboard Switcher Bar (Dealer vs Bengkel) -->
+  <nav class="portal-subnav-bar" aria-label="Pilih Dashboard Utama Cabang">
+    <div class="portal-subnav-container">
+      <div class="portal-subnav-meta">
+        <span class="portal-subnav-badge">INTEGRATED AFTERSALES SYSTEM</span>
+        <span class="portal-subnav-title">Pilih Unit Dashboard:</span>
+      </div>
+      <div class="portal-subnav-actions">
+        <a href="../" class="portal-pill-tab dealer" title="Pindah ke Dashboard Sales (Penjualan Unit, SPK, Leasing, & Follow Up)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span>SALES</span>
+        </a>
+        <a href="./" class="portal-pill-tab active bengkel" title="Dashboard Aftersales Aktif (CPUS, Revenue, T-Care, SA, & 12 Modul Analitik)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+          </svg>
+          <span>AFTERSALES</span>
+        </a>
+        <a href="../finance/" class="portal-pill-tab finance" title="Buka Dashboard Finance &amp; Profit Loss Epicor KC 2026">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+          <span>FINANCE</span>
+        </a>
+        <a href="../cr/" class="portal-pill-tab cr" title="Pindah ke Dashboard Customer Relations (NPS &amp; Kepuasan Pelanggan)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>CR</span>
+        </a>
+        <a href="../oc/" class="portal-pill-tab oc" title="Pindah ke Dashboard Outlet Classification (OC Sales &amp; GR)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <circle cx="12" cy="8" r="7"></circle>
+            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+          </svg>
+          <span>OC</span>
+        </a>
+        <a href="../controlling/" class="portal-pill-tab controlling" title="Pindah ke Dashboard Controlling Harian &amp; Mingguan">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>CONTROLLING</span>
+        </a>
+        <a href="../action-plan/" class="portal-pill-tab action-plan" title="Pindah ke Dashboard Action Plan 2027 &amp; Forecast Market">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          <span>ACTION PLAN 2027</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
 
   <!-- Main Viewport -->
   <main class="workspace-wrapper">
@@ -260,6 +467,12 @@
             <span class="footer-figure" id="kpi-cpus-ly">0 Unit</span>
           </div>
         </div>
+        <div class="kpi-card-action">
+          <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=177004909" target="_blank" rel="noopener noreferrer" class="btn-kpi-sheet-action" id="kpi-card1-sheet-btn" title="Buka Raw Data Sheet INPUT PKB (Unit Entry / CPUS)">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Buka Spreadsheet
+          </a>
+        </div>
       </div>
 
       <!-- Metric 2: Total Revenue -->
@@ -287,6 +500,12 @@
             <span class="footer-figure" id="kpi-rev-ly">Rp 0</span>
           </div>
         </div>
+        <div class="kpi-card-action">
+          <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=177004909" target="_blank" rel="noopener noreferrer" class="btn-kpi-sheet-action" id="kpi-card2-sheet-btn" title="Buka Raw Data Sheet INPUT PKB (Total Revenue Bengkel)">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Buka Spreadsheet
+          </a>
+        </div>
       </div>
 
       <!-- Metric 3: Revenue / Unit -->
@@ -313,6 +532,12 @@
             <span class="footer-cap">Tahun Lalu (LY)</span>
             <span class="footer-figure" id="kpi-revpcpus-ly">Rp 0</span>
           </div>
+        </div>
+        <div class="kpi-card-action">
+          <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=177004909" target="_blank" rel="noopener noreferrer" class="btn-kpi-sheet-action" id="kpi-card3-sheet-btn" title="Buka Raw Data Sheet INPUT PKB (Revenue per Unit)">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Buka Spreadsheet
+          </a>
         </div>
       </div>
 
@@ -342,6 +567,12 @@
             <span class="footer-figure" id="kpi-tcare-ly">0,0%</span>
           </div>
         </div>
+        <div class="kpi-card-action">
+          <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=177004909" target="_blank" rel="noopener noreferrer" class="btn-kpi-sheet-action" id="kpi-card4-sheet-btn" title="Buka Raw Data Sheet INPUT PKB (Data Servis Berkala SBE & T-Care)">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Buka Spreadsheet
+          </a>
+        </div>
       </div>
 
     </section>
@@ -368,6 +599,9 @@
           <button type="button" class="tab-nav-link" data-target="pane-breakdown">
             Operational Breakdown
           </button>
+          <button type="button" class="tab-nav-link" data-target="pane-sbi">
+            SBI
+          </button>
           <button type="button" class="tab-nav-link" data-target="pane-cross">
             Cross Selling &amp; Upselling
           </button>
@@ -389,17 +623,11 @@
           <button type="button" class="tab-nav-link" data-target="pane-tiktok">
             Live TikTok
           </button>
-          <button type="button" class="tab-nav-link" data-target="pane-sbi">
-            SBI
-          </button>
           <button type="button" class="tab-nav-link" data-target="pane-tcare">
             T-Care
           </button>
           <button type="button" class="tab-nav-link" data-target="pane-ao">
             AO Report <span style="font-size: 9px; background: #dcfce7; color: #166534; padding: 1px 6px; border-radius: 8px; font-weight: 700; margin-left: 4px;">LIVE</span>
-          </button>
-          <button type="button" class="tab-nav-link" data-target="pane-ar-bengkel">
-            AR Bengkel
           </button>
           <button type="button" class="tab-nav-link" data-target="pane-explorer">
             Data Explorer PKB
@@ -409,8 +637,7 @@
           </button>
           <button type="button" class="tab-nav-link" data-target="pane-carex">
             Winback <span style="font-size: 9px; background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 8px; font-weight: 700; margin-left: 4px;">REKAP</span>
-          </button>
-        </nav>
+          </button></nav>
       </div>
 
       <button type="button" class="tab-slide-btn next" id="tab-slide-next" aria-label="Geser tab ke kanan" title="Geser ke kanan (atau gunakan scroll mouse)">
@@ -426,9 +653,15 @@
         
         <!-- CPUS Monthly Chart -->
         <div class="executive-panel">
-          <div class="panel-title-block">
-            <h3>Tren Bulanan Unit Entry (CPUS)</h3>
-            <p>Perbandingan unit masuk per bulan vs target dan realisasi tahun sebelumnya</p>
+          <div class="panel-title-block flex-between">
+            <div>
+              <h3>Tren Bulanan Unit Entry (CPUS)</h3>
+              <p>Perbandingan unit masuk per bulan vs target dan realisasi tahun sebelumnya</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=177004909" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data INPUT PKB"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Sheet INPUT PKB</a>
+              <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=943118321" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Sheet TARGET Bengkel"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Sheet TARGET</a>
+            </div>
           </div>
           <div class="chart-canvas-shell">
             <canvas id="chart-cpus"></canvas>
@@ -437,9 +670,15 @@
 
         <!-- Revenue Monthly Chart -->
         <div class="executive-panel">
-          <div class="panel-title-block">
-            <h3>Tren Bulanan Total Revenue</h3>
-            <p>Realisasi omset bruto bulanan (Juta IDR) vs target workshop</p>
+          <div class="panel-title-block flex-between">
+            <div>
+              <h3>Tren Bulanan Total Revenue</h3>
+              <p>Realisasi omset bruto bulanan (Juta IDR) vs target workshop</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=177004909" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data INPUT PKB"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Sheet INPUT PKB</a>
+              <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=943118321" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Sheet TARGET Bengkel"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Sheet TARGET</a>
+            </div>
           </div>
           <div class="chart-canvas-shell">
             <canvas id="chart-revenue"></canvas>
@@ -461,7 +700,10 @@
               </div>
               <p style="margin-top: 4px;">Distribusi Omset General Repair berdasarkan Tier Rupiah vs Frekuensi Servis</p>
             </div>
-            <span class="tag-badge blue" id="badge-gr-freq-total">0 Unit</span>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span class="tag-badge blue" id="badge-gr-freq-total">0 Unit</span>
+              <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=177004909" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet INPUT PKB"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Sheet INPUT PKB</a>
+            </div>
           </div>
           <div class="chart-canvas-shell" style="height: 300px;">
             <canvas id="chart-gr-freq"></canvas>
@@ -478,7 +720,10 @@
               </div>
               <p style="margin-top: 4px;">Distribusi Omset Servis Berkala (SBE) berdasarkan Tier Rupiah vs Frekuensi Servis</p>
             </div>
-            <span class="tag-badge green" id="badge-sbe-freq-total">0 Unit</span>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span class="tag-badge green" id="badge-sbe-freq-total">0 Unit</span>
+              <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=177004909" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet INPUT PKB"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Sheet INPUT PKB</a>
+            </div>
           </div>
           <div class="chart-canvas-shell" style="height: 300px;">
             <canvas id="chart-sbe-freq"></canvas>
@@ -488,11 +733,12 @@
       </div>
 
       <!-- SECTION: 6 VISUAL CHARTS ACUAN EXCEL BIWEEKLY -->
-      <div class="analytics-section-title">
+      <div class="analytics-section-title" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
         <div>
           <h2>Komposisi & Segmentasi Operasional (Format Biweekly)</h2>
           <p>Distribusi pelanggan, area ring STNK, tipe servis berkala, dan segmentasi model kendaraan sesuai parameter Excel BIWEEKLY</p>
         </div>
+        <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=177004909" target="_blank" rel="noopener noreferrer" class="btn-sheet-link" title="Buka Raw Data Sheet INPUT PKB di Google Sheets"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> <span>Buka Sheet INPUT PKB</span></a>
       </div>
 
       <!-- ROW 1: CPUS COMPOSITION & CUST AREA -->
@@ -505,7 +751,10 @@
               <h3>CPUS (Komposisi)</h3>
               <p>Unit Entry berdasarkan Pelanggan: Retail, Fleet, Sudeco, TPI</p>
             </div>
-            <span class="chart-badge-total" id="total-cpus-comp-badge">0 Unit</span>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span class="chart-badge-total" id="total-cpus-comp-badge">0 Unit</span>
+              <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=177004909" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet INPUT PKB"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Raw Data</a>
+            </div>
           </div>
           <div class="chart-canvas-shell donut-canvas-wrap">
             <canvas id="chart-cpus-comp"></canvas>
@@ -520,7 +769,10 @@
               <h3>CUST AREA</h3>
               <p>Sebaran Domisili Pelanggan (Ring 1, 2, 3 & Out of Area)</p>
             </div>
-            <span class="chart-badge-total" id="total-cust-area-badge">0 Unit</span>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span class="chart-badge-total" id="total-cust-area-badge">0 Unit</span>
+              <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=177004909" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet INPUT PKB"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Raw Data</a>
+            </div>
           </div>
           <div class="chart-canvas-shell donut-canvas-wrap">
             <canvas id="chart-cust-area"></canvas>
@@ -540,7 +792,10 @@
               <h3>TYPE CUST</h3>
               <p>Status Retensi Pelanggan: Aktif, Pasif, dan New Customer</p>
             </div>
-            <span class="chart-badge-total" id="total-type-cust-badge">0 Unit</span>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span class="chart-badge-total" id="total-type-cust-badge">0 Unit</span>
+              <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=177004909" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet INPUT PKB"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Raw Data</a>
+            </div>
           </div>
           <div class="chart-canvas-shell donut-canvas-wrap">
             <canvas id="chart-type-cust"></canvas>
@@ -555,7 +810,10 @@
               <h3>KOMPOSISI UE</h3>
               <p>Proporsi Layanan Bengkel: SBE, GR, GR Oil, TWC, SBI</p>
             </div>
-            <span class="chart-badge-total" id="total-komposisi-ue-badge">0 Unit</span>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span class="chart-badge-total" id="total-komposisi-ue-badge">0 Unit</span>
+              <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=177004909" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet INPUT PKB"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Raw Data</a>
+            </div>
           </div>
           <div class="chart-canvas-shell donut-canvas-wrap">
             <canvas id="chart-komposisi-ue"></canvas>
@@ -575,7 +833,10 @@
               <h3>TYPE SBE</h3>
               <p>Distribusi Kilometer Servis Berkala (1K, 10K s/d 100K UP)</p>
             </div>
-            <span class="chart-badge-total" id="total-type-sbe-badge">0 Unit</span>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span class="chart-badge-total" id="total-type-sbe-badge">0 Unit</span>
+              <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=177004909" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet INPUT PKB"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Raw Data</a>
+            </div>
           </div>
           <div class="chart-canvas-shell" style="height: 290px;">
             <canvas id="chart-type-sbe"></canvas>
@@ -589,7 +850,10 @@
               <h3>CAR SEGMENT COMP.</h3>
               <p>Komposisi Kendaraan: Mid-Low Segment vs Mid-Up segment</p>
             </div>
-            <span class="chart-badge-total" id="total-car-seg-badge">Unit Entry</span>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span class="chart-badge-total" id="total-car-seg-badge">Unit Entry</span>
+              <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=177004909" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet INPUT PKB"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Raw Data</a>
+            </div>
           </div>
           <div class="chart-canvas-shell" style="height: 290px;">
             <canvas id="chart-car-segment"></canvas>
@@ -613,6 +877,10 @@
             <p style="margin-top: 4px;">46 Indikator Kinerja Utama Bengkel: Volume Servis, Realisasi Revenue, Gross Profit, Opex &amp; PBT, Produktivitas, serta Kualitas Layanan</p>
           </div>
           <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn-sync-ws" id="btn-sync-ws-sheet" style="display: inline-flex; align-items: center; gap: 7px; padding: 7px 15px; background: #2563eb; color: #ffffff; border: 1px solid #1d4ed8; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.12); transition: all 0.2s ease;" title="Tarik pembaruan data WS Matrix langsung dari Google Spreadsheet">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" id="ws-sync-spin-icon"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+              <span id="ws-sync-label">Tarik dari Google Spreadsheet Live</span>
+            </button>
             <button type="button" class="btn-import-ws" id="btn-open-ws-import" style="display: inline-flex; align-items: center; gap: 7px; padding: 7px 15px; background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #ffffff; border: 1px solid #059669; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.12); transition: all 0.2s ease;">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -621,6 +889,8 @@
               </svg>
               <span>Impor Excel KPI Kabeng</span>
             </button>
+            <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=943118321" target="_blank" rel="noopener noreferrer" class="btn-sheet-link" title="Buka Sheet TARGET Bengkel di Google Sheets"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> <span>Buka Sheet TARGET</span></a>
+            <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=177004909" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Sheet INPUT PKB di Google Sheets"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> INPUT PKB</a>
             <span class="table-scroll-hint">Geser tabel &rarr;</span>
           </div>
         </div>
@@ -656,6 +926,44 @@
           </table>
         </div>
       </div>
+
+      <!-- KPI Priority Scorecard Aftersales (YTM Sep 2026 vs 2025 Final) -->
+      <div class="table-viewport-card" style="margin-top: 20px;">
+        <div class="table-header-stripe flex-between" style="flex-wrap: wrap; gap: 10px;">
+          <div class="panel-title-block" style="margin-bottom: 0;">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <h3 style="margin-bottom: 0;">KPI Priority Scorecard Aftersales (YTM Sep 2026 vs 2025 Final)</h3>
+              <span class="tag-badge green" id="afs-tbp-kpi-badge">7 / 10 Capai Target</span>
+            </div>
+            <p style="margin-top: 4px;">Monitoring NPS Aftersales, CPUS, PSDN, SSC Completion, PM Rate T-Care LCGC/Non-LCGC, GP Service &amp; GP Parts Ratio (Raw Data TBP)</p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <select id="afs-tbp-kpi-period" class="corporate-select" style="min-width: 145px;">
+              <option value="all">Semua Periode</option>
+              <option value="YTM Sep 2026" selected>YTM Sep 2026</option>
+              <option value="2025 Final">2025 Final</option>
+            </select>
+            <a href="https://docs.google.com/spreadsheets/d/1t9wzKG6-Fia6I61FiV_dAtkUw2_vTc_rMPzCWe7yZ7g/edit#gid=478694663" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Sheet Data TBP Kontes di Google Sheets">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Sheet Data TBP
+            </a>
+          </div>
+        </div>
+        <div class="table-scroller">
+          <table class="corporate-data-table" style="font-size: 12px;">
+            <thead>
+              <tr>
+                <th>Periode</th>
+                <th>Indikator KPI Aftersales</th>
+                <th class="numeric">Aktual</th>
+                <th class="numeric">Target</th>
+                <th class="numeric">Gap</th>
+                <th style="text-align: center;">Evaluasi</th>
+              </tr>
+            </thead>
+            <tbody id="afs-tbp-kpi-tbody"></tbody>
+          </table>
+        </div>
+      </div>
     </div>
 
     <!-- TAB 3: OPERATIONAL BREAKDOWN -->
@@ -671,7 +979,10 @@
             </div>
             <p style="margin-top: 4px;">Distribusi volume unit, revenue servis, dan kontribusi per segmen pelanggan untuk periode terpilih</p>
           </div>
-          <span class="tag-badge green" id="seg-total-units-badge">Total Unit: 0</span>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=177004909" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet INPUT PKB"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Sheet INPUT PKB</a>
+            <span class="tag-badge green" id="seg-total-units-badge">Total Unit: 0</span>
+          </div>
         </div>
         
         <div style="padding: 16px 20px;">
@@ -740,7 +1051,10 @@
             <h3>Operational Breakdown & Komparasi YoY</h3>
             <p>Klasifikasi performa berdasarkan jenis layanan (SBE, GR, TWC, SBI) dan segmentasi pelanggan</p>
           </div>
-          <span class="table-scroll-hint">Geser tabel &rarr;</span>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=177004909" target="_blank" rel="noopener noreferrer" class="btn-sheet-link" title="Buka Raw Data Sheet INPUT PKB di Google Sheets"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> <span>Buka Sheet INPUT PKB</span></a>
+            <span class="table-scroll-hint">Geser tabel &rarr;</span>
+          </div>
         </div>
         <div class="table-scroller">
           <table class="corporate-data-table">
@@ -774,7 +1088,10 @@
             <h3>Kinerja Cross Selling & Produk Tambahan</h3>
             <p>Data penjualan komoditas dari sheet <code>Daftar List SO</code> (Aki, Ban, Oli SMM, Chemical, Car Care, Spooring)</p>
           </div>
-          <span class="table-scroll-hint">Geser tabel &rarr;</span>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=1137757859" target="_blank" rel="noopener noreferrer" class="btn-sheet-link" title="Buka Raw Data Sheet Daftar List SO di Google Sheets"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> <span>Buka Sheet Daftar List SO</span></a>
+            <span class="table-scroll-hint">Geser tabel &rarr;</span>
+          </div>
         </div>
         <div class="table-scroller">
           <table class="corporate-data-table">
@@ -824,13 +1141,16 @@
               </span>
             </div>
           </div>
-          <div style="display: flex; background: #f1f5f9; padding: 3px; border-radius: 8px; border: 1px solid #e2e8f0; gap: 2px;">
-            <button type="button" id="btn-radar-view-cards" class="radar-toggle-btn active" title="Tampilkan 3 kartu advisor terpisah">
-              3 Kartu Advisor
-            </button>
-            <button type="button" id="btn-radar-view-overlay" class="radar-toggle-btn" title="Tampilkan perbandingan seluruh advisor dalam 1 grafik gabungan">
-              Komparasi Gabungan (Overlay)
-            </button>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=1137757859" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet Daftar List SO"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Sheet Daftar List SO</a>
+            <div style="display: flex; background: #f1f5f9; padding: 3px; border-radius: 8px; border: 1px solid #e2e8f0; gap: 2px;">
+              <button type="button" id="btn-radar-view-cards" class="radar-toggle-btn active" title="Tampilkan 3 kartu advisor terpisah">
+                3 Kartu Advisor
+              </button>
+              <button type="button" id="btn-radar-view-overlay" class="radar-toggle-btn" title="Tampilkan perbandingan seluruh advisor dalam 1 grafik gabungan">
+                Komparasi Gabungan (Overlay)
+              </button>
+            </div>
           </div>
         </div>
 
@@ -921,7 +1241,10 @@
             <h3>Matriks Kinerja Service Advisor & Kontribusi Penjualan</h3>
             <p>Rincian beban kerja, omset total, penjualan cross-selling & upselling, serta kepatuhan program per advisor</p>
           </div>
-          <span class="table-scroll-hint">Geser tabel &rarr;</span>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=177004909" target="_blank" rel="noopener noreferrer" class="btn-sheet-link" title="Buka Raw Data Sheet INPUT PKB di Google Sheets"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> <span>Buka Sheet INPUT PKB</span></a>
+            <span class="table-scroll-hint">Geser tabel &rarr;</span>
+          </div>
         </div>
         <div class="table-scroller">
           <table class="corporate-data-table">
@@ -957,6 +1280,7 @@
             </div>
             <p style="margin-top: 4px;">Breakdown komoditas penjualan tambahan (Chemical SMM, Oli Synthetic, OPL AC & Car Care, Aki, Ban, Spooring) dan kontribusi per Service Advisor</p>
           </div>
+          <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=1137757859" target="_blank" rel="noopener noreferrer" class="btn-sheet-link" title="Buka Raw Data Sheet Daftar List SO di Google Sheets"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> <span>Buka Sheet Daftar List SO</span></a>
         </div>
         <div id="sa-cross-detail-grid" class="sa-cross-detail-grid" style="padding: 20px;">
           <!-- Rendered via JS per SA: DIDIN, FICKY, ACEP -->
@@ -972,12 +1296,15 @@
             <h3>Data Explorer PKB</h3>
             <p>Pencarian cepat riwayat transaksi nomor polisi, nama pelanggan, PKB, atau advisor</p>
           </div>
-          <div class="explorer-search-wrap">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=177004909" target="_blank" rel="noopener noreferrer" class="btn-sheet-link" title="Buka Raw Data Sheet INPUT PKB di Google Sheets"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> <span>Buka Sheet INPUT PKB</span></a>
+            <div class="explorer-search-wrap">
             <svg class="search-magnifier-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
             <input type="text" id="pkb-search-input" class="explorer-search-input" placeholder="Cari No Polisi, Nama, PKB, Model...">
+            </div>
           </div>
         </div>
         <div class="table-scroller">
@@ -1030,6 +1357,7 @@
             <button type="button" id="btn-reset-map-view" class="btn-secondary" style="padding: 5px 12px; font-size: 11px; border-radius: 6px; cursor: pointer; background: #0f172a; color: #ffffff; border: none; font-weight: 600;">
               Reset Tampilan Peta
             </button>
+            <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=177004909" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet INPUT PKB"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Sheet INPUT PKB</a>
           </div>
         </div>
         
@@ -1066,11 +1394,14 @@
           </div>
           
           <!-- Area Selector Pills -->
-          <div class="area-selector-pills" id="area-tab-buttons" style="display: flex; gap: 6px;">
-            <button type="button" class="area-pill-btn active" data-area="RING 1">Area 1 (Ring 1)</button>
-            <button type="button" class="area-pill-btn" data-area="RING 2">Area 2 (Ring 2)</button>
-            <button type="button" class="area-pill-btn" data-area="RING 3">Area 3 (Ring 3)</button>
-            <button type="button" class="area-pill-btn" data-area="OUT OF AREA">Out of Area</button>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <div class="area-selector-pills" id="area-tab-buttons" style="display: flex; gap: 6px;">
+              <button type="button" class="area-pill-btn active" data-area="RING 1">Area 1 (Ring 1)</button>
+              <button type="button" class="area-pill-btn" data-area="RING 2">Area 2 (Ring 2)</button>
+              <button type="button" class="area-pill-btn" data-area="RING 3">Area 3 (Ring 3)</button>
+              <button type="button" class="area-pill-btn" data-area="OUT OF AREA">Out of Area</button>
+            </div>
+            <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=177004909" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet INPUT PKB"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Sheet INPUT PKB</a>
           </div>
         </div>
         
@@ -1106,6 +1437,7 @@
               </div>
               <p style="margin: 4px 0 0 0; font-size: 11.5px; color: #64748b;">Tren panggilan tersambung (Connected) dan kontak customer (Cust FU) per Ring Area (Ring 1, 2, 3, &amp; Out of Area)</p>
             </div>
+            <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=2141708170" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet ATTACKLIST (Funnelling & Ring Area)"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Sheet ATTACKLIST</a>
           </div>
           <div class="chart-canvas-shell" style="height: 300px; position: relative; padding: 12px 16px;">
             <canvas id="chart-map-ring-area"></canvas>
@@ -1126,6 +1458,7 @@
               </div>
               <p style="margin: 4px 0 0 0; font-size: 11.5px; color: #64748b;">Perbandingan volume dan persentase tersambung pelanggan segmen Retail vs Fleet (Sudeco, TPI &amp; Korporasi)</p>
             </div>
+            <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=2141708170" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet ATTACKLIST (Funnelling & Segmen)"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Sheet ATTACKLIST</a>
           </div>
           <div class="chart-canvas-shell" style="height: 300px; position: relative; padding: 12px 16px;">
             <canvas id="chart-map-fleet-retail"></canvas>
@@ -1133,6 +1466,41 @@
           <div style="margin: 10px 16px 14px 16px; font-size: 11px; color: #475569; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 8px 12px; border-radius: 6px;">
             <span>💡 <em>Garis Hijau: % Retail Connected | Garis Pink: % Fleet Connected</em></span>
             <span id="map-fleet-retail-kpi-badge" style="font-weight: 600; color: #831843;"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progres Retensi Servis 8 Kecamatan Fokus FOA (2025 vs Jan-Okt 2026) -->
+      <div class="table-viewport-card" style="margin-top: 24px;">
+        <div class="table-header-stripe flex-between" style="flex-wrap: wrap; gap: 10px;">
+          <div class="panel-title-block" style="margin-bottom: 0;">
+            <h3>Progres Retensi Servis 8 Kecamatan Fokus FOA (Before 2025 vs Jan–Okt 2026)</h3>
+            <p>Kenaikan rata-rata retensi servis 1st–7th dari 55% &rarr; 64% (+9%) dan servis ke-8 dari 5% &rarr; 12% (+7%)</p>
+          </div>
+          <a href="https://docs.google.com/spreadsheets/d/1t9wzKG6-Fia6I61FiV_dAtkUw2_vTc_rMPzCWe7yZ7g/edit#gid=478694663" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Buka Sheet Data TBP
+          </a>
+        </div>
+        <div style="padding: 16px 20px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 18px;">
+          <div class="chart-canvas-shell" style="height: 290px;">
+            <canvas id="afsTbpChartFoa8Ret"></canvas>
+          </div>
+          <div class="table-scroller">
+            <table class="corporate-data-table" style="font-size: 11.5px;">
+              <thead>
+                <tr>
+                  <th>Kecamatan FOA</th>
+                  <th>Kuadran</th>
+                  <th class="numeric">NCS 25</th>
+                  <th class="numeric">1–7th (25)</th>
+                  <th class="numeric">8th (25)</th>
+                  <th class="numeric">NCS 26</th>
+                  <th class="numeric">1–7th (26)</th>
+                  <th class="numeric">8th (26)</th>
+                </tr>
+              </thead>
+              <tbody id="afs-tbp-foa8-tbody"></tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -1152,21 +1520,27 @@
           <h2>DASHBOARD FUNNELLING</h2>
           <p>Monitoring komprehensif alur konversi: Potensi, Customer Follow Up, Connected, Contacted, Booking, hingga Realisasi Kedatangan (CAI)</p>
         </div>
-        <div class="funnel-quick-stats">
-          <div class="f-stat-item">
-            <span class="f-stat-label">Total Cust FU</span>
-            <span class="f-stat-val" id="fn-total-fu">5.340</span>
+        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px;">
+          <div class="funnel-quick-stats">
+            <div class="f-stat-item">
+              <span class="f-stat-label">Total Cust FU</span>
+              <span class="f-stat-val" id="fn-total-fu">5.340</span>
+            </div>
+            <div class="f-stat-item">
+              <span class="f-stat-label">Contacted Rate</span>
+              <span class="f-stat-val text-green" id="fn-contacted-rate">81,8%</span>
+              <span class="f-stat-sub">Contacted / Cust FU</span>
+            </div>
+            <div class="f-stat-item">
+              <span class="f-stat-label">CAI Conversion</span>
+              <span class="f-stat-val text-blue" id="fn-cai-rate">24,7%</span>
+              <span class="f-stat-sub">CAI / Contacted</span>
+            </div>
           </div>
-          <div class="f-stat-item">
-            <span class="f-stat-label">Contacted Rate</span>
-            <span class="f-stat-val text-green" id="fn-contacted-rate">81,8%</span>
-            <span class="f-stat-sub">Contacted / Cust FU</span>
-          </div>
-          <div class="f-stat-item">
-            <span class="f-stat-label">CAI Conversion</span>
-            <span class="f-stat-val text-blue" id="fn-cai-rate">24,7%</span>
-            <span class="f-stat-sub">CAI / Contacted</span>
-          </div>
+          <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=2141708170" target="_blank" rel="noopener noreferrer" class="sheet-external-link" style="font-size: 11.5px;" title="Buka Raw Data Sheet ATTACKLIST (Sumber Funnelling)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <span>Buka Sheet ATTACKLIST (GID: 2141708170)</span>
+          </a>
         </div>
       </div>
 
@@ -1246,6 +1620,7 @@
               <span class="tag-formula tag-cai">
                 <strong>CAI:</strong> CAI / Contacted
               </span>
+              <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=2141708170" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet ATTACKLIST"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Sheet ATTACKLIST</a>
             </div>
           </div>
 
@@ -1282,7 +1657,10 @@
               <h3>Breakdown Potensi Segmen &amp; PIC</h3>
               <p style="margin: 0; font-size: 11px; color: #64748b;">Distribusi Potensi, Follow-up, dan Hasil CAI</p>
             </div>
-            <span class="tag-badge gray">Tim MRA &amp; THS</span>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span class="tag-badge gray">Tim MRA &amp; THS</span>
+              <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=2141708170" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet ATTACKLIST"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Raw Data</a>
+            </div>
           </div>
 
           <div class="branch-tree-container">
@@ -1368,6 +1746,7 @@
               </div>
               <p style="margin: 4px 0 0 0; font-size: 11.5px; color: #64748b;">Perbandingan panggilan tersambung (Connected) terhadap total kontak (Cust FU) per Ring Area (Ring 1, 2, 3, &amp; Out of Area)</p>
             </div>
+            <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=2141708170" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet ATTACKLIST"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Sheet ATTACKLIST</a>
           </div>
           <div class="chart-canvas-shell" style="height: 300px; position: relative;">
             <canvas id="chart-funnel-ring-area"></canvas>
@@ -1388,6 +1767,7 @@
               </div>
               <p style="margin: 4px 0 0 0; font-size: 11.5px; color: #64748b;">Efektivitas outreach panggilan tersambung pada segmen pelanggan Retail dibandingkan Fleet (Sudeco, TPI &amp; Korporasi)</p>
             </div>
+            <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=2141708170" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet ATTACKLIST"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Sheet ATTACKLIST</a>
           </div>
           <div class="chart-canvas-shell" style="height: 300px; position: relative;">
             <canvas id="chart-funnel-fleet-retail"></canvas>
@@ -1411,6 +1791,7 @@
             <button type="button" class="sa-toggle-btn active" data-sa="DIDIN">SA Didin</button>
             <button type="button" class="sa-toggle-btn" data-sa="FICKY">SA Ficky</button>
             <button type="button" class="sa-toggle-btn" data-sa="ACEP">SA Acep</button>
+            <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=2141708170" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet ATTACKLIST"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Sheet ATTACKLIST</a>
           </div>
         </div>
 
@@ -1483,6 +1864,7 @@
                 <option value="Nov">November</option>
                 <option value="Des">Desember</option>
               </select>
+              <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=2141708170" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet ATTACKLIST"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Raw Data</a>
             </div>
           </div>
           <div class="visual-funnel-flow" id="visual-funnel-bars">
@@ -1503,6 +1885,7 @@
             <div style="display: flex; align-items: center; gap: 6px;">
               <span class="tag-badge green" style="font-size: 10px;">% Dibagi dgn jumlah Cust FU</span>
               <span class="tag-badge blue" id="not-cai-period-badge" style="font-size: 10.5px; font-weight: 700;">Semua Periode (YTD)</span>
+              <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=2141708170" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet ATTACKLIST"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Raw Data</a>
             </div>
           </div>
           <div class="reasons-list-container" id="reasons-list-wrap">
@@ -1526,7 +1909,10 @@
               <p>Segmentasi kendaraan berdasarkan masa berlaku servis, histori klaim, dan asal pembelian</p>
             </div>
           </div>
-          <span class="tag-badge blue" id="priority-segment-period-badge" style="font-size: 10.5px; font-weight: 700;">Semua Periode (YTD)</span>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <span class="tag-badge blue" id="priority-segment-period-badge" style="font-size: 10.5px; font-weight: 700;">Semua Periode (YTD)</span>
+            <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=2141708170" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet ATTACKLIST"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Sheet ATTACKLIST</a>
+          </div>
         </div>
         <div class="table-scroller">
           <table class="corporate-data-table funnel-priority-table">
@@ -1562,7 +1948,10 @@
                 <p>Performa funnelling program T-Care, T-Care Lite +, Lite, &amp; Care-X</p>
               </div>
             </div>
-            <span class="tag-badge blue" id="tcare-period-badge" style="font-size: 10.5px; font-weight: 700;">Semua Periode (YTD)</span>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span class="tag-badge blue" id="tcare-period-badge" style="font-size: 10.5px; font-weight: 700;">Semua Periode (YTD)</span>
+              <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=2141708170" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet ATTACKLIST"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Raw Data</a>
+            </div>
           </div>
           <div class="tcare-programs-grid" id="tcare-programs-cards">
             <!-- Populated via JS -->
@@ -1579,7 +1968,10 @@
                 <p>Rasio realisasi kedatangan customer booking vs status terbuka</p>
               </div>
             </div>
-            <span class="tag-badge blue" id="booking-status-period-badge" style="font-size: 10.5px; font-weight: 700;">Semua Periode (YTD)</span>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span class="tag-badge blue" id="booking-status-period-badge" style="font-size: 10.5px; font-weight: 700;">Semua Periode (YTD)</span>
+              <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=2141708170" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet ATTACKLIST"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Raw Data</a>
+            </div>
           </div>
           <div class="status-booking-body">
             <div class="sb-item total">
@@ -1618,6 +2010,57 @@
           </div>
         </div>
 
+      </div>
+
+      <!-- Program Kircon WIN-BACK (P1-P4), CARE-X & Trade-In Svc Ke-7 -->
+      <div class="funnel-card" style="margin-top: 24px;">
+        <div class="card-header-styled flex-between" style="flex-wrap: wrap; gap: 10px;">
+          <div>
+            <h3>Funnel Program Kircon WIN-BACK (P1–P4), Paket CARE-X &amp; Trade-In Servis Ke-7</h3>
+            <p>Konversi retensi servis ke bengkel berdasarkan siklus Preventive 1st–6th (97% CAI), Golden Period Svc 7th (90% CAI), &amp; CARE-X Svc 8th Up (93% CAI)</p>
+          </div>
+          <a href="https://docs.google.com/spreadsheets/d/1t9wzKG6-Fia6I61FiV_dAtkUw2_vTc_rMPzCWe7yZ7g/edit#gid=478694663" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Buka Sheet Data TBP
+          </a>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1.3fr; gap: 18px; margin-bottom: 16px;">
+          <div class="chart-canvas-shell" style="height: 270px;">
+            <canvas id="afsTbpChartWinback"></canvas>
+          </div>
+          <div class="table-scroller">
+            <table class="corporate-data-table" style="font-size: 11.5px;">
+              <thead>
+                <tr>
+                  <th>Siklus Servis</th>
+                  <th class="numeric">Potency</th>
+                  <th class="numeric">P1</th>
+                  <th class="numeric">P2</th>
+                  <th class="numeric">Conn.</th>
+                  <th class="numeric">Cont.</th>
+                  <th class="numeric">Bkg</th>
+                  <th class="numeric">CAI</th>
+                  <th style="text-align: center;">Conv</th>
+                  <th>Benefit / Catatan</th>
+                </tr>
+              </thead>
+              <tbody id="afs-tbp-winback-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 16px;">
+          <h4 style="margin: 0 0 8px 0; font-size: 12.5px; font-weight: 800; color: #0f172a;">Konversi Trade-In OLX dari Servis Ke-7 (Golden Period)</h4>
+          <table class="corporate-data-table" style="font-size: 11.5px;">
+            <thead>
+              <tr>
+                <th>Tahap Trade-In</th>
+                <th class="numeric">Unit</th>
+                <th class="numeric">Rasio</th>
+                <th>Sebaran Wilayah Deal</th>
+              </tr>
+            </thead>
+            <tbody id="afs-tbp-tradein-tbody"></tbody>
+          </table>
+        </div>
       </div>
 
     </div>
@@ -1825,7 +2268,10 @@
             <h3>Tabel Rincian Saluran Booking Bulanan (Langsung Terbuka)</h3>
             <p>Data angka pasti per bulan untuk setiap saluran booking dan Service Advisor tanpa perlu klik grafik</p>
           </div>
-          <span class="tag-badge blue">Satuan: Unit Kendaraan</span>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit?gid=1751906512#gid=1751906512" target="_blank" rel="noopener noreferrer" class="btn-sheet-link" title="Buka Raw Data Sheet Menu Booking (GID: 1751906512) di Google Sheets"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> <span>Buka Sheet Menu Booking</span></a>
+            <span class="tag-badge blue">Satuan: Unit Kendaraan</span>
+          </div>
         </div>
 
         <div class="table-scroller">
@@ -1856,6 +2302,40 @@
               <!-- Populated via JS -->
             </tfoot>
           </table>
+        </div>
+      </div>
+
+      <!-- Program CX Aftersales: Penetrasi Aplikasi mTOYOTA Corner & Aktivasi T-Intouch -->
+      <div class="funnel-card" style="margin-top: 24px;">
+        <div class="card-header-styled flex-between" style="flex-wrap: wrap; gap: 10px;">
+          <div>
+            <h3>Program CX Aftersales: Penetrasi Aplikasi mTOYOTA Corner &amp; Aktivasi T-Intouch (2026)</h3>
+            <p>Capaian penetrasi mTOYOTA (Avg 11% vs target 5%), aktivasi user mTOYOTA (Avg 58/bln) &amp; T-Intouch (Avg 13/bln) terkait Fast Line Booking</p>
+          </div>
+          <a href="https://docs.google.com/spreadsheets/d/1t9wzKG6-Fia6I61FiV_dAtkUw2_vTc_rMPzCWe7yZ7g/edit#gid=478694663" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Buka Sheet Data TBP
+          </a>
+        </div>
+        <div style="display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px;">
+          <div class="chart-canvas-shell" style="height: 280px;">
+            <canvas id="afsTbpChartCxBooking"></canvas>
+          </div>
+          <div class="table-scroller">
+            <table class="corporate-data-table" style="font-size: 11.5px;">
+              <thead>
+                <tr>
+                  <th>Bulan</th>
+                  <th class="numeric">Real Promotor</th>
+                  <th class="numeric">NPS</th>
+                  <th class="numeric">mTOYOTA %</th>
+                  <th class="numeric">Target %</th>
+                  <th class="numeric">User mTOYOTA</th>
+                  <th class="numeric">T-Intouch</th>
+                </tr>
+              </thead>
+              <tbody id="afs-tbp-cx-tbody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
@@ -1895,6 +2375,15 @@
             <span class="f-stat-label">Rata-rata Durasi</span>
             <span class="f-stat-val text-green" id="tt-avg-dur-hero">56 Mnt</span>
             <span class="f-stat-sub">Per Sesi Live</span>
+          </div>
+        </div>
+        <div class="booking-source-pill-box">
+          <div class="source-info-sub">
+            <span class="source-caption">Sumber Spreadsheet Live:</span>
+            <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=1727895687" target="_blank" rel="noopener noreferrer" class="sheet-external-link" title="Buka Raw Data Sheet LIVE TIKTOK di Tab Baru">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              <span>Sheet LIVE TIKTOK (GID: 1727895687)</span>
+            </a>
           </div>
         </div>
       </div>
@@ -2015,7 +2504,10 @@
           <div class="tiktok-chart-column">
             <div class="tiktok-chart-header">
               <h4>Tren Interaksi &amp; Booking Live Bulanan (Januari — Desember)</h4>
-              <span class="tag-badge gray">Korelasi Interaksi vs Booking</span>
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <span class="tag-badge gray">Korelasi Interaksi vs Booking</span>
+                <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=1727895687" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet LIVE TIKTOK"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Sheet LIVE TIKTOK</a>
+              </div>
             </div>
             <div class="chart-canvas-shell" style="height: 310px;">
               <canvas id="chart-tiktok-trend"></canvas>
@@ -2036,7 +2528,10 @@
             <h3>Tabel Rincian Bulanan Siaran Live TikTok (2026)</h3>
             <p>Breakdown performa durasi, engagement harian, dan kontribusi booking bulanan</p>
           </div>
-          <span class="tag-badge green">Aktivitas Digital Workshop</span>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=1727895687" target="_blank" rel="noopener noreferrer" class="btn-sheet-link" title="Buka Raw Data Sheet LIVE TIKTOK di Google Sheets"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> <span>Buka Sheet LIVE TIKTOK</span></a>
+            <span class="tag-badge green">Aktivitas Digital Workshop</span>
+          </div>
         </div>
         <div class="table-scroller">
           <table class="corporate-data-table">
@@ -2175,12 +2670,12 @@
         </div>
 
         <div class="sbi-kpi-card" style="border-left: 4px solid #10b981;">
-          <div class="sbi-kpi-title">Unit Hybrid (HEV)</div>
+          <div class="sbi-kpi-title">Booking via M-Toyota</div>
           <div class="sbi-kpi-number-row">
-            <span class="sbi-kpi-val" style="color: #059669;" id="sbi-kpi-total-hybrid">130</span>
-            <span class="sbi-kpi-unit" id="sbi-kpi-hybrid-unit">Unit (20.0%)</span>
+            <span class="sbi-kpi-val" style="color: #059669;" id="sbi-kpi-total-hybrid">0</span>
+            <span class="sbi-kpi-unit" id="sbi-kpi-hybrid-unit">Unit (0.0%)</span>
           </div>
-          <div class="sbi-kpi-sub">Tren kendaraan elektrifikasi Toyota</div>
+          <div class="sbi-kpi-sub">Booking servis via aplikasi M-Toyota (FU Sales)</div>
         </div>
 
         <div class="sbi-kpi-card" style="border-left: 4px solid #f59e0b;">
@@ -2372,9 +2867,9 @@
             </div>
           </div>
 
-          <!-- 4. Unit Hybrid (HEV) -->
+          <!-- 4. Booking via M-Toyota -->
           <div class="sbi-delta-card" style="border-left: 3.5px solid #10b981;">
-            <div class="sbi-delta-title">Unit Hybrid (HEV)</div>
+            <div class="sbi-delta-title">Booking via M-Toyota</div>
             <div class="sbi-delta-values-row">
               <div>
                 <span class="sbi-delta-target-val" style="color: #059669;" id="sbi-cmp-hyb-target">105</span>
@@ -2443,7 +2938,10 @@
             <h4 style="font-size: 12.5px; font-weight: 800; color: #0f172a; margin: 0; display: flex; align-items: center; gap: 6px;">
               <span>📋</span> Matriks Komparasi Lengkap (<span id="sbi-cmp-tbl-label">Tahun 2024 ke 2025</span>)
             </h4>
-            <span style="font-size: 11px; color: #64748b;">Rincian 21 indikator kinerja operasional &amp; retensi</span>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 11px; color: #64748b;">Rincian 21 indikator kinerja operasional &amp; retensi</span>
+              <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=457735933" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet SBI"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Sheet SBI</a>
+            </div>
           </div>
 
           <div class="sbi-compare-table-wrap">
@@ -2600,7 +3098,10 @@
                 Rincian alasan pelanggan tidak/belum servis (<strong id="sbi-fu-total-notcai">584 Unit</strong>)
               </div>
             </div>
-            <span class="sbi-sales-badge-count" id="sbi-fu-badge-top">Top: Servis di Tempat Lain</span>
+            <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+              <span class="sbi-sales-badge-count" id="sbi-fu-badge-top">Top: Servis di Tempat Lain</span>
+              <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=457735933" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet SBI"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Raw Data</a>
+            </div>
           </div>
           <div id="sbi-fu-notes-list">
             <!-- Populated dynamically via JS -->
@@ -2619,7 +3120,10 @@
                 Daftar tenaga penjual per Supervisor dengan tunggakan pelanggan belum hadir servis
               </div>
             </div>
-            <span class="tag-badge" style="background: #eff6ff; color: #1d4ed8; font-size: 10px; font-weight: 700;">Pilih SPV di Bawah:</span>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span class="tag-badge" style="background: #eff6ff; color: #1d4ed8; font-size: 10px; font-weight: 700;">Pilih SPV di Bawah:</span>
+              <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=457735933" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet SBI"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Raw Data</a>
+            </div>
           </div>
 
           <!-- SPV Tab Switcher -->
@@ -2772,6 +3276,7 @@
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span>Export CSV</span>
             </button>
+            <a href="https://docs.google.com/spreadsheets/d/1b60d-JO50LU4KyywuULokmDIU7z3Ts_1/edit#gid=457735933" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet SBI di Google Sheets"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Buka Sheet SBI</a>
           </div>
         </div>
 
@@ -2841,9 +3346,13 @@
           </div>
 
           <div style="display: flex; gap: 8px; align-items: center;">
-            <a href="https://docs.google.com/spreadsheets/d/1ZjHhEWivPdj9eACghYUV3fZ3bbieycUpXdytmEnfkIk/edit#gid=208980240" target="_blank" rel="noopener noreferrer" class="sheet-external-link" style="background: rgba(255,255,255,0.12); color: #ffffff; border-color: rgba(255,255,255,0.2); font-size: 11px;">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              Buka Google Sheet DASHBOARD
+            <a href="https://docs.google.com/spreadsheets/d/1ZjHhEWivPdj9eACghYUV3fZ3bbieycUpXdytmEnfkIk/edit#gid=208980240" target="_blank" rel="noopener noreferrer" class="sheet-external-link" style="background: rgba(255,255,255,0.12); color: #ffffff; border-color: rgba(255,255,255,0.2); font-size: 11px;" title="Buka Sheet DASHBOARD T-Care">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Sheet DASHBOARD
+            </a>
+            <a href="https://docs.google.com/spreadsheets/d/1ZjHhEWivPdj9eACghYUV3fZ3bbieycUpXdytmEnfkIk/edit#gid=186065049" target="_blank" rel="noopener noreferrer" class="sheet-external-link" style="background: rgba(16,185,129,0.28); color: #ffffff; border-color: rgba(16,185,129,0.55); font-size: 11px;" title="Buka Raw Data Sheet RAW DATA T-CARE">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Raw Data T-Care
             </a>
             <button type="button" class="btn-sync-tcare" id="btn-sync-tcare" title="Muat ulang dan sinkronkan data T-Care">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="sync-spin-icon" id="tcare-sync-spinner"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
@@ -2863,7 +3372,10 @@
               <span style="font-size: 14px;">📊</span>
               <h3 style="font-size: 13.5px; font-weight: 800; color: #0f172a; margin: 0;">T - CARE MONITORING</h3>
             </div>
-            <span class="tag-badge" style="background: #e0e7ff; color: #3730a3; font-weight: 700; font-size: 10.5px;">Summary All Programs</span>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span class="tag-badge" style="background: #e0e7ff; color: #3730a3; font-weight: 700; font-size: 10.5px;">Summary All Programs</span>
+              <a href="https://docs.google.com/spreadsheets/d/1ZjHhEWivPdj9eACghYUV3fZ3bbieycUpXdytmEnfkIk/edit#gid=208980240" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Sheet DASHBOARD T-Care"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Sheet DASHBOARD</a>
+            </div>
           </div>
 
           <div style="overflow-x: auto;">
@@ -2948,7 +3460,10 @@
               <span style="font-size: 14px;">🎯</span>
               <h3 style="font-size: 13.5px; font-weight: 800; color: #0f172a; margin: 0;">KOMPOSISI DEC &amp; KARAKTERISTIK</h3>
             </div>
-            <span class="tag-badge" style="background: #f1f5f9; color: #475569; font-weight: 700; font-size: 10.5px;">2,126 Database Unit</span>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span class="tag-badge" style="background: #f1f5f9; color: #475569; font-weight: 700; font-size: 10.5px;">2,126 Database Unit</span>
+              <a href="https://docs.google.com/spreadsheets/d/1ZjHhEWivPdj9eACghYUV3fZ3bbieycUpXdytmEnfkIk/edit#gid=186065049" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Sheet RAW DATA T-CARE"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> RAW DATA T-CARE</a>
+            </div>
           </div>
 
           <div class="tcare-comp-cards">
@@ -3230,7 +3745,10 @@
             <span style="font-size: 14px;">🎯</span>
             <h3 style="font-size: 13.5px; font-weight: 800; color: #0f172a; margin: 0;">T-CARE RETENTION BASED ON POTENCY</h3>
           </div>
-          <span class="tag-badge" style="background: #eff6ff; color: #1e40af; font-weight: 700; font-size: 10px;">Interval Servis 1st s/d 7th</span>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <span class="tag-badge" style="background: #eff6ff; color: #1e40af; font-weight: 700; font-size: 10px;">Interval Servis 1st s/d 7th</span>
+            <a href="https://docs.google.com/spreadsheets/d/1ZjHhEWivPdj9eACghYUV3fZ3bbieycUpXdytmEnfkIk/edit#gid=208980240" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Sheet DASHBOARD T-Care"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Sheet DASHBOARD</a>
+          </div>
         </div>
 
         <!-- Today Retention KPI Strip -->
@@ -3406,7 +3924,10 @@
             <h3 style="font-size: 13.5px; font-weight: 800; color: #0f172a; margin: 0;">DATA DETAIL RAW T-CARE (2,126 KENDARAAN)</h3>
             <p style="font-size: 11px; color: #64748b; margin: 2px 0 0 0;">Seluruh basis data dari sheet 'RAW DATA T-CARE' lengkap dengan VIN, Customer, Delivery DEC, Habit Servis, dan Riwayat Follow Up.</p>
           </div>
-          <span class="tag-badge" style="background: #eff6ff; color: #1e40af; font-weight: 700;">Database Lengkap</span>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <a href="https://docs.google.com/spreadsheets/d/1ZjHhEWivPdj9eACghYUV3fZ3bbieycUpXdytmEnfkIk/edit#gid=186065049" target="_blank" rel="noopener noreferrer" class="btn-sheet-link" title="Buka Raw Data Sheet RAW DATA T-CARE di Google Sheets"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> <span>Buka Sheet RAW DATA T-CARE</span></a>
+            <span class="tag-badge" style="background: #eff6ff; color: #1e40af; font-weight: 700;">Database Lengkap</span>
+          </div>
         </div>
 
         <!-- Filter Grid -->
@@ -3537,128 +4058,6 @@
         </div>
       </div>
 
-    </div>
-
-    <!-- TAB: AR BENGKEL (PIUTANG SERVIS & SPAREPART) -->
-    <div id="pane-ar-bengkel" class="tab-pane-container">
-      <div id="sec-ar-bengkel" style="margin-bottom: 30px;">
-        <!-- Bengkel Header Toolbar -->
-        <div style="background: linear-gradient(135deg, #065f46 0%, #10b981 100%); border-radius: 14px; padding: 20px 24px; color: #ffffff; margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; box-shadow: 0 4px 14px rgba(16,185,129,0.2);">
-          <div style="display: flex; align-items: center; gap: 16px;">
-            <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(255,255,255,0.2); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; font-size: 22px;">
-              <i class="fa-solid fa-wrench"></i>
-            </div>
-            <div>
-              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                <h2 style="margin: 0; font-size: 18px; font-weight: 800; color: #ffffff;">AR Bengkel &bull; Piutang Servis &amp; Suku Cadang (Workshop)</h2>
-                <span style="background: rgba(255,255,255,0.2); color: #ffffff; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;">Live Google Sheets</span>
-              </div>
-              <p style="margin: 4px 0 0; font-size: 12px; color: #d1fae5;">
-                Monitoring saldo piutang servis pelanggan/fleet/asuransi, status overdue aging piutang, dan penagihan kasir bengkel.
-              </p>
-            </div>
-          </div>
-
-          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-            <button type="button" id="btn-sync-ar-live"
-              style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: rgba(255,255,255,0.18); color: #ffffff; border: 1px solid rgba(255,255,255,0.35); border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;">
-              <i class="fa-solid fa-rotate"></i>
-              Sinkronkan AR dari Google Sheets
-            </button>
-            <a href="https://docs.google.com/spreadsheets/d/1fvam5FfR1AIKKmv68RGf0dKy2lNpUv-dWc7sbqAe4k4/edit#gid=812990235"
-              target="_blank" rel="noopener noreferrer"
-              style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #ffffff; color: #065f46; border-radius: 8px; font-size: 12px; font-weight: 700; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i>
-              Buka Sheet AR Bengkel
-            </a>
-          </div>
-        </div>
-
-        <!-- Bengkel 4 KPI Cards -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px;">
-          <div style="background: #ffffff; border: 1px solid #a7f3d0; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(16,185,129,0.06);">
-            <div style="font-size: 11px; font-weight: 700; color: #047857; text-transform: uppercase;">TOTAL PIUTANG BENGKEL (BALANCE)</div>
-            <div style="font-size: 22px; font-weight: 800; color: #047857; margin: 6px 0 2px;" id="ar-bk-kpi-bal">Rp 0</div>
-            <div style="font-size: 11px; color: #059669; font-weight: 600;">Sisa saldo belum tertagih</div>
-          </div>
-          <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
-            <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">TOTAL NILAI INVOICE</div>
-            <div style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 6px 0 2px;" id="ar-bk-kpi-inv">Rp 0</div>
-            <div style="font-size: 11px; color: #64748b;">Total invoice servis terbit</div>
-          </div>
-          <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
-            <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">JUMLAH FAKTUR PIUTANG</div>
-            <div style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 6px 0 2px;" id="ar-bk-kpi-count">0 Faktur</div>
-            <div style="font-size: 11px; color: #64748b;">Total transaksi belum lunas</div>
-          </div>
-          <div style="background: #ffffff; border: 1px solid #fecaca; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(220,38,38,0.06);">
-            <div style="font-size: 11px; font-weight: 700; color: #dc2626; text-transform: uppercase;">TAGIHAN OVERDUE (JATUH TEMPO)</div>
-            <div style="font-size: 22px; font-weight: 800; color: #dc2626; margin: 6px 0 2px;" id="ar-bk-kpi-overdue-count">0 Faktur</div>
-            <div style="font-size: 11px; color: #ef4444; font-weight: 600;">Tagihan melewati tanggal jatuh tempo</div>
-          </div>
-        </div>
-
-        <!-- Bengkel Table Card -->
-        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.05);">
-          <div style="padding: 14px 18px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: #f8fafc;">
-            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex: 1; max-width: 650px;">
-              <input type="text" id="ar-bk-filter-search" placeholder="Cari No Polisi, Customer, No Invoice, Remark..."
-                style="padding: 7px 12px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; flex: 1; min-width: 200px;">
-              <select id="ar-bk-filter-aging" style="padding: 7px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;">
-                <option value="all">Semua Status Aging</option>
-                <option value="not_overdue">Not Overdue (Belum Jatuh Tempo)</option>
-                <option value="overdue">Semua Overdue</option>
-                <option value="1-7">Overdue 1-7 Hari</option>
-                <option value="8-14">Overdue 8-14 Hari</option>
-                <option value="15-30">Overdue 15-30 Hari</option>
-                <option value="31-45">Overdue 31-45 Hari</option>
-                <option value="46-90">Overdue 46-90 Hari</option>
-                <option value="91-180">Overdue 91-180 Hari</option>
-                <option value="gt30">Semua Overdue &gt; 30 Hari</option>
-              </select>
-            </div>
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <span style="font-size: 11.5px; color: #64748b;">Tampilkan:</span>
-              <select id="ar-bk-page-size" style="padding: 6px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;">
-                <option value="10">10</option>
-                <option value="25" selected>25</option>
-                <option value="50">50</option>
-                <option value="all">Semua</option>
-              </select>
-            </div>
-          </div>
-
-          <div style="overflow-x: auto;">
-            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 12px;">
-              <thead>
-                <tr style="background: #f1f5f9; border-bottom: 1.5px solid #cbd5e1; color: #475569; font-size: 11.5px; text-transform: uppercase;">
-                  <th style="padding: 10px 12px; text-align: center; width: 40px;">No</th>
-                  <th style="padding: 10px 12px;">No Invoice</th>
-                  <th style="padding: 10px 12px;">Tgl Transaksi</th>
-                  <th style="padding: 10px 12px;">Jatuh Tempo</th>
-                  <th style="padding: 10px 12px;">No Polisi</th>
-                  <th style="padding: 10px 12px;">Customer</th>
-                  <th style="padding: 10px 12px; text-align: right;">Nilai Invoice</th>
-                  <th style="padding: 10px 12px; text-align: right;">Sisa Piutang (Balance)</th>
-                  <th style="padding: 10px 12px; text-align: center;">Kategori Aging</th>
-                  <th style="padding: 10px 12px;">Remark / Keterangan</th>
-                </tr>
-              </thead>
-              <tbody id="ar-bk-table-tbody">
-                <!-- Rendered via assets/js/ar_finance.js -->
-              </tbody>
-            </table>
-          </div>
-
-          <div style="padding: 12px 18px; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: #f8fafc;">
-            <div style="font-size: 12px; color: #64748b;" id="ar-bk-pagination-info">Menampilkan 0 data</div>
-            <div style="display: flex; gap: 6px;">
-              <button type="button" id="ar-bk-btn-prev" style="padding: 5px 12px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; font-size: 12px; cursor: pointer;">&larr; Sebelumnya</button>
-              <button type="button" id="ar-bk-btn-next" style="padding: 5px 12px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; font-size: 12px; cursor: pointer;">Berikutnya &rarr;</button>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
 
     <!-- Clean Corporate Footer -->
@@ -4272,9 +4671,13 @@
           <button type="button" class="ao-zoom-btn active" data-zoom="100">100%</button>
         </div>
 
-        <a href="https://docs.google.com/spreadsheets/d/1LQYpCsXsU3o6N4cAMQH7Da44rXhSlksO/edit?gid=1124551793#gid=1124551793" target="_blank" rel="noopener noreferrer" class="ao-action-btn ao-btn-open-ext" title="Buka Google Sheets di tab browser baru">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          Buka di Tab Baru
+        <a href="https://docs.google.com/spreadsheets/d/1LQYpCsXsU3o6N4cAMQH7Da44rXhSlksO/edit?gid=1124551793#gid=1124551793" target="_blank" rel="noopener noreferrer" class="ao-action-btn ao-btn-open-ext" title="Buka Sheet Dashboard AO di Google Sheets">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Buka Sheet AO
+        </a>
+        <a href="https://docs.google.com/spreadsheets/d/1LQYpCsXsU3o6N4cAMQH7Da44rXhSlksO/edit?gid=1176362982#gid=1176362982" target="_blank" rel="noopener noreferrer" class="ao-action-btn" style="background: #ecfdf5; color: #065f46; border-color: #6ee7b7;" title="Buka Raw Data Sheet PKB di Spreadsheet AO">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Raw Data PKB AO
         </a>
       </div>
     </div>
@@ -4341,6 +4744,8 @@
             <button type="button" id="btn-sync-ao-sheet" class="ao-sync-btn" title="Sinkronkan data dari live Google Sheets">
               🔄 Sinkronkan Data
             </button>
+            <a href="https://docs.google.com/spreadsheets/d/1LQYpCsXsU3o6N4cAMQH7Da44rXhSlksO/edit?gid=1124551793#gid=1124551793" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Sheet Dashboard AO"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Buka Sheet AO</a>
+            <a href="https://docs.google.com/spreadsheets/d/1LQYpCsXsU3o6N4cAMQH7Da44rXhSlksO/edit?gid=1176362982#gid=1176362982" target="_blank" rel="noopener noreferrer" class="btn-sheet-link-sm" title="Buka Raw Data Sheet PKB AO"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Raw PKB AO</a>
           </div>
 
           <div class="ao-title-row" style="margin-top: 8px;">
@@ -4944,12 +5349,24 @@
     </div>
   </div>
 
-  <script src="assets/js/dashboard.js?v=20261216_tab_persist_v2"></script>
-  <script src="assets/js/booking_calendar.js?v=20261204_cal_v1"></script>
-  <script src="assets/js/ar_finance.js?v=20261204_ar_aging_v1"></script>
+  <script src="../assets/js/chart_target_issues.js?v=20261212_cti_v1"></script>
+  <script src="assets/js/dashboard.js?v=20261217_mtoyota_sbi_v1"></script>
+  <script src="assets/js/booking_calendar.js?v=20261211_sync_bengkel_v1"></script>
   <script src="assets/js/psdn.js?v=20261212_psdn_v1"></script>
   <script src="assets/js/daily_sheet.js?v=20261212_daily_v1"></script>
+  <script src="../assets/js/tbp_kontes.js?v=20261130_tbp_dist_v2"></script>
+
+  <!-- Floating Quick-Switch to Dealer Button -->
+  <a href="../" class="floating-portal-btn" title="Kembali ke Dashboard Dealer (Sales & Unit)">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.3">
+      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+      <polyline points="9 22 9 12 15 12 15 22"></polyline>
+    </svg>
+    <span>Buka Dashboard Dealer &rarr;</span>
+  </a>
+
   <script src="assets/js/expense_dealer.js?v=20261215_v2"></script>
   <script src="assets/js/carex_rekap.js?v=20261217_v5"></script>
+  <script src="../assets/js/pin_lock.js?v=20261214_global"></script>
 </body>
 </html>
