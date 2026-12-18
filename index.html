@@ -5016,7 +5016,7 @@
         const tbody = document.getElementById('bengkel-fin-pl-tbody');
         if (!tbody) return;
         try {
-          const res = await fetch('data/rekap_pl_2026.json?v=20261217');
+          const res = await fetch('data/rekap_pl_2026.json?v=20261218');
           if (!res.ok) return;
           const data = await res.json();
           if (!data || !Array.isArray(data.rows)) return;
